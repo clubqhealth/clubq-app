@@ -75,6 +75,27 @@ main{padding:16px;max-width:1080px;width:100%;margin:0 auto}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.item:focus-visible{outline:2px solid var(--camel);outline-offset:2px}
 input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;width:100%;min-width:0}
 textarea.grow{resize:none;overflow:hidden;line-height:1.35;display:block}
+.meals{display:grid;grid-template-columns:1fr;gap:6px}
+.meals .mh,.meals .mr{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:center}
+.meals .mh span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+.meals .mr label{margin:0;font-size:13px;color:var(--ink-2);text-transform:none;letter-spacing:0}
+.meals .mr input{padding:8px 10px}
+.meals .mr.total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px} .meals .mr.total label{font-weight:600;color:var(--ink)} .meals .mr.total span{font-weight:600;color:var(--ink)} .meals .mr.total i{font-style:normal;font-weight:400}
+.meals .mr.flash input{border-color:var(--camel);box-shadow:0 0 0 3px rgba(176,122,79,.18)}
+.mtimes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meals .mr label .plus{width:22px;height:22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;margin-left:4px;vertical-align:middle;padding:0}
+.mitems{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 8px;border-left:2px solid var(--line);margin-left:4px}
+.mi{display:grid;grid-template-columns:1fr auto 22px;gap:8px;align-items:center;font-size:12px;color:var(--ink-2)} .mi i{font-style:normal;color:var(--ink-3)} .mi .x,.hab .x{border:0;background:none;color:var(--ink-3);font-size:11px;padding:0 2px;cursor:pointer}
+.foodrow{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)} .foodrow .fn{flex:1;min-width:0} .foodrow i{font-style:normal}
+.scanbox video{width:100%;max-height:220px;border-radius:var(--r-sm);background:#000;object-fit:cover}
+.bkday{padding:8px 0;border-bottom:1px solid var(--line)} .bkd{font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.hab.sel{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)}
+.bkconfirm{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-2)}
+.bk{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-top:1px dashed var(--line)} .bk .bn{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bk.no_show .bn,.bk.late_cancel .bn{color:var(--ink-3);text-decoration:line-through}
+.week.diary .day{min-height:80px}
+.chip.bkchip{background:var(--surface-2);color:var(--ink-2);border-style:dashed;cursor:default}
+.bkt{font-weight:400;color:var(--camel);font-size:11px;margin-left:4px}
+.bkrow{padding:6px 0}
 input[inputmode]{text-align:left;font-variant-numeric:tabular-nums}
 label{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:4px}
 .field{display:flex;flex-direction:column}
@@ -113,6 +134,11 @@ select.warm{width:auto;font-size:12px;padding:3px 24px 3px 8px;min-height:0;heig
 .picker .results{overflow:auto;padding:8px}
 .picker .results button{color:var(--ink);display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:var(--r-sm)}
 .picker .results button:hover{background:var(--surface-2)}
+.picker .results.plain button{display:inline-flex;width:auto;text-align:center;justify-content:center;padding:revert;border-radius:revert;border:revert;background:revert;color:revert}
+.picker .results.plain button.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:9px 14px;font-weight:600;font-size:14px} .picker .results.plain button.btn.sm{padding:6px 10px;font-size:13px} .picker .results.plain button.btn.primary{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)} .picker .results.plain button.btn.ghost{background:transparent}
+.picker .results.plain button.hab{display:inline-flex;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600} .picker .results.plain button.hab[aria-pressed="true"],.picker .results.plain button.hab.sel{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)}
+.picker .results.plain button.foodrow{display:flex;width:100%;text-align:left;justify-content:space-between;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:9px 10px}
+.picker .results.plain label.btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);padding:6px 10px;font-weight:600;font-size:13px;text-transform:none;letter-spacing:0}
 .picker .results .g{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding:10px 8px 2px;font-weight:600}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
@@ -364,8 +390,18 @@ const MAP = {
              fromRow: r => ({id:r.id, name:r.name, email:r.email||'', goal:r.goal||'', status:r.status, createdAt:r.created_at, targets:r.targets||{}, habits:r.habits||[], intake:r.intake||null}) },
   sessions: { toRow: o => ({id:o.id, client_id:o.clientId, date:o.date, title:o.title||'Session', focus:o.focus||'', status:o.status||'planned', items:o.items||[], rating:o.rating??null, client_note:o.clientNote??null, coach_comment:o.coachComment??null, completed_at:o.completedAt||null, moved_from:o.movedFrom||null, moved_by_client:!!o.movedByClient}),
               fromRow: r => ({id:r.id, clientId:r.client_id, date:r.date, title:r.title, focus:r.focus||'', status:r.status, items:r.items||[], rating:r.rating, clientNote:r.client_note||'', coachComment:r.coach_comment||'', completedAt:r.completed_at, movedFrom:r.moved_from, movedByClient:r.moved_by_client}) },
-  metrics:  { toRow: o => { const x={}; Object.keys(o).forEach(k=>{ if(k.startsWith('x_')) x[k.slice(2)]=o[k]; }); const habits=Object.assign({},o.habits||{}); if(Object.keys(x).length) habits._x=x; else delete habits._x; return {client_id:o.clientId, date:o.date, weight:o.weight??null, calories:o.calories??null, protein:o.protein??null, steps:o.steps??null, notes:o.notes??null, habits}; },
-              fromRow: r => { const habits=Object.assign({},r.habits||{}); const x=habits._x||{}; delete habits._x; const o={id:r.client_id+'__'+r.date, clientId:r.client_id, date:r.date, weight:r.weight==null?null:+r.weight, calories:r.calories==null?null:+r.calories, protein:r.protein==null?null:+r.protein, steps:r.steps==null?null:+r.steps, notes:r.notes||'', habits}; Object.keys(x).forEach(k=>o['x_'+k]=x[k]); return o; } },
+  metrics:  { toRow: o => { const x={}; Object.keys(o).forEach(k=>{ if(k.startsWith('x_')) x[k.slice(2)]=o[k]; }); const habits=Object.assign({},o.habits||{}); if(Object.keys(x).length) habits._x=x; else delete habits._x; if(o.meals && Object.keys(o.meals).length) habits._meals=o.meals; else delete habits._meals; return {client_id:o.clientId, date:o.date, weight:o.weight??null, calories:o.calories??null, protein:o.protein??null, steps:o.steps??null, notes:o.notes??null, habits}; },
+              fromRow: r => { const habits=Object.assign({},r.habits||{}); const x=habits._x||{}; delete habits._x; const meals=habits._meals||{}; delete habits._meals; const o={id:r.client_id+'__'+r.date, clientId:r.client_id, date:r.date, weight:r.weight==null?null:+r.weight, calories:r.calories==null?null:+r.calories, protein:r.protein==null?null:+r.protein, steps:r.steps==null?null:+r.steps, notes:r.notes||'', habits, meals}; Object.keys(x).forEach(k=>o['x_'+k]=x[k]); return o; } },
+  slots:    { toRow: o => ({id:o.id, coach_email:o.coach, weekday:o.weekday, time:o.time, minutes:o.minutes||60, active:o.active!==false}),
+              fromRow: r => ({id:r.id, coach:r.coach_email, weekday:+r.weekday, time:String(r.time).slice(0,5), minutes:+r.minutes||60, active:r.active!==false}) },
+  blocks:   { toRow: o => ({id:o.id, coach_email:o.coach, date:o.date, time:o.time||null, note:o.note||null}),
+              fromRow: r => ({id:r.id, coach:r.coach_email, date:r.date, time:r.time?String(r.time).slice(0,5):null, note:r.note||''}) },
+  bookings: { toRow: o => ({id:o.id, client_id:o.clientId, coach_email:o.coach, date:o.date, time:o.time, minutes:o.minutes||60, status:o.status||'booked', by_client:!!o.byClient, cancelled_at:o.cancelledAt||null, note:o.note||null}),
+              fromRow: r => ({id:r.id, clientId:r.client_id, coach:r.coach_email, date:r.date, time:String(r.time).slice(0,5), minutes:+r.minutes||60, status:r.status, byClient:!!r.by_client, createdAt:r.created_at, cancelledAt:r.cancelled_at, note:r.note||''}) },
+  credits:  { toRow: o => ({id:o.id, client_id:o.clientId, amount:o.amount, reason:o.reason||'pack', booking_id:o.bookingId||null, note:o.note||null, by_email:o.by||null}),
+              fromRow: r => ({id:r.id, clientId:r.client_id, amount:+r.amount, reason:r.reason, bookingId:r.booking_id, note:r.note||'', by:r.by_email||'', createdAt:r.created_at}) },
+  foods:    { toRow: o => ({id:o.id, client_id:o.clientId||null, name:o.name, brand:o.brand||null, serving:o.serving||null, serving_g:o.servingG??null, kcal:o.kcal??null, pro:o.pro??null, per:o.per||'serving', barcode:o.barcode||null, source:o.source||'custom', uses:o.uses||1, last_used:o.lastUsed||today()}),
+              fromRow: r => ({id:r.id, clientId:r.client_id, name:r.name, brand:r.brand||'', serving:r.serving||'', servingG:r.serving_g==null?null:+r.serving_g, kcal:r.kcal==null?null:+r.kcal, pro:r.pro==null?null:+r.pro, per:r.per||'serving', barcode:r.barcode||'', source:r.source||'custom', uses:+r.uses||1, lastUsed:r.last_used}) },
   exmeta:   { toRow: o => ({slug:o.id, name:o.name, video_url:o.videoUrl||null}),
               fromRow: r => ({id:r.slug, name:r.name, videoUrl:r.video_url||''}) },
   exercises:{ toRow: o => ({id:o.id, name:o.name, cats:o.cats||[], skill:+o.skill||1, equipment:o.equipment||[], muscles:o.muscles||[], plane:o.plane||null, at_clubq:o.at_clubq!==false, mode:o.mode||null, video_url:o.videoUrl||null, notes:o.notes||null, archived:!!o.archived}),
@@ -375,7 +411,7 @@ const MAP = {
 const auth = { ready:false, session:null, email:'', coach:null, client:null, coaches:[], assignments:[], sent:false, error:'' };
 
 const store = {
-  sb:null, clients:{}, sessions:{}, exmeta:{}, metrics:{}, exercises:{}, ready:false, mode:'connecting', listeners:[],
+  sb:null, clients:{}, sessions:{}, exmeta:{}, metrics:{}, exercises:{}, bookings:{}, credits:{}, slots:{}, blocks:{}, foods:{}, ready:false, mode:'connecting', listeners:[],
   onChange(fn){ this.listeners.push(fn); },
   emit(){ this.listeners.forEach(f=>f()); },
   async init(){
@@ -384,6 +420,7 @@ const store = {
     const { data } = await this.sb.auth.getSession();
     auth.session = data.session; auth.ready=true;
     this.sb.auth.onAuthStateChange((ev, sess) => { const had=!!auth.session; auth.session=sess; if(sess && !had) this.afterLogin(); if(!sess && had){ auth.coach=null; auth.client=null; this.ready=false; render(); } });
+    this.registerSW();
     if (auth.session) await this.afterLogin(); else render();
   },
   async afterLogin(){
@@ -402,6 +439,15 @@ const store = {
     const ingest = (col, rows) => { const o={}; (rows||[]).forEach(r=>{ const v=MAP[col].fromRow(r); o[v.id]=v; }); this[col]=o; };
     ingest('clients', cl.data);
     const since = addDays(today(), -120);
+    const [bk, cr, sl, bl, fd] = await Promise.all([
+      this.sb.from('bookings').select('*').gte('date', addDays(today(), -90)),
+      this.sb.from('credits').select('*'),
+      this.sb.from('slots').select('*'),
+      this.sb.from('blocks').select('*').gte('date', addDays(today(), -7)),
+      this.sb.from('foods').select('*')
+    ]);
+    if (bk.error) console.warn('booking tables missing: run schema4.sql', bk.error.message);
+    ingest('bookings', bk.data); ingest('credits', cr.data); ingest('slots', sl.data); ingest('blocks', bl.data); ingest('foods', fd.data);
     const [se, me, ex, cc, lib] = await Promise.all([
       this.sb.from('sessions').select('*').gte('date', addDays(today(), -365)),
       this.sb.from('metrics').select('*').gte('date', since),
@@ -430,6 +476,20 @@ const store = {
     for (let i=0;i<rows.length;i+=100){ const {error}=await this.sb.from('exercises').insert(rows.slice(i,i+100)); if(error){ console.error(error); toast('Library setup failed: '+error.message); const re=await this.sb.from('exercises').select('*'); const o={}; (re.data||[]).forEach(r=>{ const v=MAP.exercises.fromRow(r); o[v.id]=v; }); this.exercises=o; this.emit(); return; } }
     const o={}; rows.forEach(r=>{ const v=MAP.exercises.fromRow(r); o[v.id]=v; }); this.exercises=o; toast('Library ready: '+rows.length+' exercises'); this.emit();
   },
+  async registerSW(){ if(!('serviceWorker' in navigator) || LOCAL || location.protocol==='file:') return null; try{ const reg=await navigator.serviceWorker.register('sw.js'); const sub=await reg.pushManager.getSubscription(); state.pushOn=!!sub; return reg; }catch(e){ console.warn('sw', e); return null; } },
+  async subscribePush(){
+    if(!pushSupported()){ state.pushError='Notifications are not available in this browser.'; render(); return; }
+    try{
+      const perm=await Notification.requestPermission(); if(perm!=='granted'){ state.pushError='Notifications were not allowed. You can change this in your phone settings.'; render(); return; }
+      const reg=await navigator.serviceWorker.ready;
+      const key=Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(VAPID_PUBLIC.length/4)*4,'=')), c=>c.charCodeAt(0));
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key});
+      const j=sub.toJSON(); const row={client_id:state.clientSelf, email:auth.email, endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth, ua:navigator.userAgent.slice(0,200)};
+      const { error } = await this.sb.from('push_subs').upsert(row, {onConflict:'endpoint'}); if(error){ state.pushError='Could not save: '+error.message; render(); return; }
+      state.pushOn=true; state.pushError=''; toast('Reminders are on'); render();
+    }catch(e){ state.pushError=String(e.message||e); render(); }
+  },
+  async unsubscribePush(){ try{ const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription(); if(sub){ await this.sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } }catch(e){} state.pushOn=false; toast('Notifications off on this phone'); render(); },
   async signInPw(email, pw){
     email=(email||'').trim().toLowerCase(); if(!/^\S+@\S+\.\S+$/.test(email)){ auth.error='Enter your email address'; render(); return; } if(!pw){ auth.error='Enter your password, or use the sign-in link below.'; render(); return; }
     const { error } = await this.sb.auth.signInWithPassword({ email, password: pw });
@@ -454,15 +514,36 @@ const store = {
     if (error){ auth.error = error.message; } else { auth.sent = email; auth.error=''; }
     render(); setTimeout(()=>{ const c=$('#loginCode'); if(c) c.focus(); },50);
   },
-  async signOut(){ if(this.sb) await this.sb.auth.signOut(); auth.coach=null; auth.client=null; auth.error=''; auth.sent=false; state.clientSelf=null; try{ localStorage.removeItem('clubq-self'); }catch(e){} this.clients={}; this.sessions={}; this.metrics={}; this.ready=false; render(); },
+  async signOut(){ if(this.sb) await this.sb.auth.signOut(); auth.coach=null; auth.client=null; auth.error=''; auth.sent=false; state.clientSelf=null; try{ localStorage.removeItem('clubq-self'); }catch(e){} this.clients={}; this.sessions={}; this.metrics={}; this.bookings={}; this.credits={}; this.foods={}; this.ready=false; render(); },
   fallback(){
     this.sb=null; this.mode='local';
-    try { const raw = localStorage.getItem('clubq-v0'); if (raw) { const o=JSON.parse(raw); this.clients=o.clients||{}; this.sessions=o.sessions||{}; this.exmeta=o.exmeta||{}; this.metrics=o.metrics||{}; this.exercises=o.exercises||{}; } } catch(e){}
+    try { const raw = localStorage.getItem('clubq-v0'); if (raw) { const o=JSON.parse(raw); this.clients=o.clients||{}; this.sessions=o.sessions||{}; this.exmeta=o.exmeta||{}; this.metrics=o.metrics||{}; this.exercises=o.exercises||{}; this.bookings=o.bookings||{}; this.credits=o.credits||{}; this.slots=o.slots||{}; this.blocks=o.blocks||{}; this.foods=o.foods||{}; } } catch(e){}
     if (!Object.keys(this.clients).length) this.seed();
+    if (!Object.keys(this.slots).length) this.seedSlots();
     if (!Object.keys(this.exercises).length){ SEED.exercises.forEach((e,i)=>{ const id='x_'+String(i).padStart(4,'0'); this.exercises[id]={id, name:e.name, cats:e.cats, skill:e.skill, equipment:e.equipment, muscles:e.muscles, plane:e.plane, at_clubq:e.at_clubq, mode:e.mode||'', videoUrl:'', notes:e.why||'', archived:false}; }); this.persistLocal(); }
     this.ready=true; this.emit();
   },
-  persistLocal(){ try { localStorage.setItem('clubq-v0', JSON.stringify({clients:this.clients,sessions:this.sessions,exmeta:this.exmeta,metrics:this.metrics,exercises:this.exercises})); } catch(e){} },
+  persistLocal(){ try { localStorage.setItem('clubq-v0', JSON.stringify({clients:this.clients,sessions:this.sessions,exmeta:this.exmeta,metrics:this.metrics,exercises:this.exercises,bookings:this.bookings,credits:this.credits,slots:this.slots,blocks:this.blocks,foods:this.foods})); } catch(e){} },
+  seedSlots(){ const me=auth.coach?auth.coach.email:'local@clubq'; [1,2,3,4,5].forEach(wd=>['06:15','07:15','08:15','12:00','17:00','18:00'].forEach(tm=>{ const id=uid('sl'); this.slots[id]={id, coach:me, weekday:wd, time:tm, minutes:60, active:true}; })); const c=Object.values(this.clients)[0]; if(c){ const id=uid('cr'); this.credits[id]={id, clientId:c.id, amount:8, reason:'pack', note:'Starter pack of 8', by:me, createdAt:new Date().toISOString()}; } this.persistLocal(); },
+  /* booking: atomic on the server (book_slot / cancel_booking in schema4.sql), plain JS in local mode */
+  async book(clientId, coach, date, time){
+    if (this.sb){ const { data, error } = await this.sb.rpc('book_slot', {p_client:clientId, p_coach:coach, p_date:date, p_time:time}); if(error){ toast(error.message.replace(/^.*?: /,'')); return null; } await this.refreshBooking(); return data; }
+    if (creditBalance(clientId) < 1){ toast('No credits left. Ask your coach to add some.'); return null; }
+    if (!availableSlots(coach, date).some(x=>x.time===time)){ toast('That time has just gone.'); return null; }
+    const slot=Object.values(this.slots).find(x=>x.coach===coach && x.time===time && x.weekday===weekdayOf(date));
+    const b={id:uid('b'), clientId, coach, date, time, minutes:slot?slot.minutes:60, status:'booked', byClient:state.mode==='client', createdAt:new Date().toISOString()};
+    this.bookings[b.id]=b; this.credits[uid('cr')]={id:uid('cr'), clientId, amount:-1, reason:'booking', bookingId:b.id, note:'', by:auth.email, createdAt:b.createdAt}; this.persistLocal(); this.emit(); return b;
+  },
+  async cancelBooking(id, outcome){
+    /* outcome: 'cancel' (refund if inside the window, else late), 'no_show' (coach, no refund), 'refund' (coach, always refund) */
+    if (this.sb){ const { error } = await this.sb.rpc('cancel_booking', {p_id:id, p_outcome:outcome||'cancel'}); if(error){ toast(error.message.replace(/^.*?: /,'')); return false; } await this.refreshBooking(); return true; }
+    const b=this.bookings[id]; if(!b || b.status!=='booked') return false; const c=this.clients[b.clientId]; const late = hoursUntil(b.date,b.time) < cancelHours(c);
+    let refund=false; if(outcome==='refund') refund=true; else if(outcome==='no_show') refund=false; else refund=!late;
+    b.status = outcome==='no_show' ? 'no_show' : (refund ? 'cancelled' : 'late_cancel'); b.cancelledAt=new Date().toISOString();
+    if(refund){ const id2=uid('cr'); this.credits[id2]={id:id2, clientId:b.clientId, amount:1, reason:'refund', bookingId:b.id, note:'', by:auth.email, createdAt:b.cancelledAt}; }
+    this.persistLocal(); this.emit(); return true;
+  },
+  async refreshBooking(){ if(!this.sb) return; const [bk, cr] = await Promise.all([ this.sb.from('bookings').select('*').gte('date', addDays(today(), -90)), this.sb.from('credits').select('*') ]); const ingest=(col,rows)=>{ const o={}; (rows||[]).forEach(r=>{ const v=MAP[col].fromRow(r); o[v.id]=v; }); this[col]=o; }; ingest('bookings', bk.data); ingest('credits', cr.data); this.emit(); },
   async put(col, obj){
     const copy = JSON.parse(JSON.stringify(obj)); const id = copy.id; const existed = !!this[col][id];
     this[col][id] = Object.assign({id}, copy); this.emit();
@@ -572,6 +653,16 @@ function rpeMeta(it){ return it.rpe ? (it.rpe==='F'?'To failure':'RPE '+it.rpe) 
 function noteHTML(n){ return esc(n||'').replace(/\n/g,'<br>'); }
 function restLine(it){ return it.rest ? `<div class="restline">Rest ${fmtRest(it.rest)} between sets</div>` : ''; }
 const METRICS=[['weight','Bodyweight','kg',1],['calories','Calories','kcal',0],['protein','Protein','g',0],['steps','Steps','',0]];
+/* food is logged per meal; calories and protein on the row are the sums */
+const MEALS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snacks','Snacks'],['drinks','Drinks']];
+const MEAL_DEFAULT_TIMES={breakfast:'08:00', lunch:'13:00', dinner:'19:00'};
+function mealPrefs(c){ const m=(c&&c.targets||{}).meals||{}; return {times:Object.assign({},MEAL_DEFAULT_TIMES,m.times||{}), remind:m.remind!==false}; }
+function mealSum(m, f){ const ms=m.meals||{}; let any=false, t=0; MEALS.forEach(([k])=>{ const v=ms[k]&&ms[k][f]; if(v!=null&&v!==''){ any=true; t+= +v||0; } }); return any?t:null; }
+function recomputeMeals(m){ if(!m.meals || !Object.keys(m.meals).length) return; const c=mealSum(m,'cal'), p=mealSum(m,'pro'); if(c!=null) m.calories=c; if(p!=null) m.protein=p; }
+const VAPID_PUBLIC='BM32t5guIIGB-Ig25_LuzDSiKT7Y5kXQdRsN3-5bsOqEfth2mNcaMh6Fc7Y_OwO-JF96fpfLi-RiEtfswuQgmUI';
+function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function isIOS(){ return /iP(hone|ad|od)/.test(navigator.userAgent); }
+function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }
 /* per-client metric definitions: the four defaults plus anything the coach added (targets.custom = [{id,name,unit,dec,target}]) */
 function customMetrics(c){ return ((c&&c.targets||{}).custom)||[]; }
 function hiddenMetrics(c){ return ((c&&c.targets||{}).hidden)||[]; }
@@ -582,6 +673,26 @@ function targetOf(c, k){ const tg=(c&&c.targets)||{}; if(k.startsWith('x_')){ co
 function clientCharts(c){ const ch=(c&&c.targets||{}).charts; const keys=metricDefs(c).map(d=>d[0]); const sel=Array.isArray(ch)&&ch.length ? ch : ['weight']; return keys.filter(k=>sel.includes(k)); }
 function injuryNotes(c){ return ((c&&c.targets||{}).injuries)||[]; }
 function saveTargets(c, patch){ c.targets=Object.assign({},c.targets||{},patch); store.put('clients',c); }
+/* ---------- booking ---------- */
+const weekdayOf = d => { const x=(new Date(d+'T12:00:00').getDay()+6)%7; return x+1; }; /* 1=Mon .. 7=Sun */
+const hoursUntil = (date,time) => (new Date(date+'T'+time+':00') - Date.now())/36e5;
+function coachName(email){ const c=(auth.coaches||[]).find(x=>x.email===email); return c ? c.name : (email===auth.email && auth.coach ? auth.coach.name : (email||'').split('@')[0]); }
+function bookingPrefs(c){ const b=(c&&c.targets||{}).booking||{}; return {coaches: Array.isArray(b.coaches)?b.coaches:'any', cancelHours: b.cancelHours==null?24:+b.cancelHours}; }
+function cancelHours(c){ return bookingPrefs(c).cancelHours; }
+function clientCoaches(c){ const p=bookingPrefs(c); const all=(auth.coaches||[]).map(x=>x.email); if(!all.length && auth.coach) all.push(auth.coach.email); if(!all.length) all.push('local@clubq'); return p.coaches==='any' ? all : all.filter(e=>p.coaches.includes(e)); }
+function creditBalance(cid){ return Object.values(store.credits||{}).filter(x=>x.clientId===cid).reduce((n,x)=>n+(+x.amount||0),0); }
+function creditLedger(cid){ return Object.values(store.credits||{}).filter(x=>x.clientId===cid).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')); }
+function clientBookings(cid){ return Object.values(store.bookings||{}).filter(b=>b.clientId===cid).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)); }
+function coachSlots(coach){ return Object.values(store.slots||{}).filter(x=>x.coach===coach && x.active!==false).sort((a,b)=>a.weekday-b.weekday || a.time.localeCompare(b.time)); }
+function availableSlots(coach, date){ const wd=weekdayOf(date); const t=today(); if(date<t) return []; const blocked=Object.values(store.blocks||{}).filter(x=>x.coach===coach && x.date===date); if(blocked.some(x=>!x.time)) return []; const taken=new Set(Object.values(store.bookings||{}).filter(b=>b.coach===coach && b.date===date && b.status==='booked').map(b=>b.time)); const bt=new Set(blocked.map(x=>x.time)); return coachSlots(coach).filter(x=>x.weekday===wd && !taken.has(x.time) && !bt.has(x.time) && (date>t || hoursUntil(date,x.time)>0)); }
+function bookingsOn(coach, date){ return Object.values(store.bookings||{}).filter(b=>b.coach===coach && b.date===date && b.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time)); }
+function fmtTime12(t){ const [h,m]=t.split(':').map(Number); const ap=h<12?'am':'pm'; return `${h%12||12}:${String(m).padStart(2,'0')}${ap}`; }
+const BOOK_STATUS={booked:'Booked', cancelled:'Cancelled', late_cancel:'Late cancel', no_show:'No show', done:'Done'};
+/* ---------- food ---------- */
+const FOOD_FN = true; /* try the food-search / food-ai edge functions first; fall back to Open Food Facts from the phone */
+function foodsFor(cid){ return Object.values(store.foods||{}).filter(f=>!f.clientId || f.clientId===cid).sort((a,b)=>(b.lastUsed||'').localeCompare(a.lastUsed||'') || (b.uses||0)-(a.uses||0)); }
+function foodKcal(f, grams){ if(f.per==='100g') return {kcal: f.kcal!=null? f.kcal*grams/100 : null, pro: f.pro!=null? f.pro*grams/100 : null}; return {kcal:f.kcal, pro:f.pro}; }
+function mealItems(m, meal){ return ((m.meals||{})[meal]||{}).items||[]; }
 function mid(cid,date){ return cid+'__'+date; }
 function metricsFor(cid){ return Object.values(store.metrics).filter(m=>m.clientId===cid).sort((a,b)=>a.date.localeCompare(b.date)); }
 function mdoc(cid,date){ return store.metrics[mid(cid,date)] || {id:mid(cid,date), clientId:cid, date, habits:{}}; }
@@ -629,7 +740,7 @@ function render(){
   $('#modeLabel').textContent = state.mode==='coach' ? 'Coach' : 'Client';
   const sy=$('#sync'); sy.className='sync '+(store.mode==='shared'?'on':store.mode==='local'?'local':'');
   sy.querySelector('span').textContent = store.mode==='shared' ? 'Synced' : store.mode==='local' ? 'This device only' : 'Connecting';
-  $('#foot').innerHTML = store.mode==='local' ? 'Local test mode. Data is saved in this browser only.' : auth.email ? `Signed in as ${esc(auth.email)} · <a href="#" data-act="account">Account</a>` : 'ClubQ';
+  $('#foot').innerHTML = store.mode==='local' ? 'Local test mode. Data is saved in this browser only. · <a href="#" data-act="account">Account</a>' : auth.email ? `Signed in as ${esc(auth.email)} · <a href="#" data-act="account">Account</a>` : 'ClubQ';
   const m=$('#main');
   const signedIn = !!auth.session && (auth.coach||auth.client);
   $('#modeSeg').hidden = !(signedIn && auth.coach);
@@ -639,9 +750,11 @@ function render(){
   if (!auth.session) { m.innerHTML = loginView(); return; }
   if (auth.error && !signedIn) { m.innerHTML = `<div class="stack" style="max-width:480px;margin:40px auto"><h1>Not set up yet</h1><p style="color:var(--ink-2)">${esc(auth.error)}</p><button class="btn" data-act="signout">Use a different email</button></div>`; return; }
   if (!store.ready) { m.innerHTML = '<div class="empty">Loading…</div>'; return; }
-  m.innerHTML = pwNudge() + (state.mode==='coach' ? coachView() : clientView()) + (state.picker ? pickerView() : '') + (state.chartModal ? chartModalView() : '') + (state.exEdit ? exEditor() : '') + (state.video ? videoModal() : '') + accountModal() + pwModal();
+  m.innerHTML = pwNudge() + (state.mode==='coach' ? coachView() : clientView()) + (state.picker ? pickerView() : '') + (state.chartModal ? chartModalView() : '') + (state.exEdit ? exEditor() : '') + (state.video ? videoModal() : '') + accountModal() + pwModal() + bookSheet() + foodSheet();
   m.querySelectorAll('textarea.grow').forEach(autosize);
+  if (state.focusMeal && store.ready){ const row=m.querySelector(`.mr[data-meal="${state.focusMeal}"]`); if(row){ state.focusMeal=null; row.classList.add('flash'); setTimeout(()=>{ row.scrollIntoView({block:'center'}); const i=row.querySelector('input'); if(i) i.focus(); },50); setTimeout(()=>row.classList.remove('flash'),2500); } }
 }
+(()=>{ const q=new URLSearchParams(location.search).get('meal'); if(q && MEALS.some(([k])=>k===q)){ state.focusMeal=q; state.page='today'; } })();
 function autosize(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 document.addEventListener('input', e => { if(e.target.tagName==='TEXTAREA' && e.target.classList.contains('grow')) autosize(e.target); });
 
@@ -666,10 +779,42 @@ function loginView(){
 }
 function hasPassword(){ const u=auth.session && auth.session.user; return !!(u && u.user_metadata && u.user_metadata.has_password); }
 function pwNudge(){ let dismissed=false; try{ dismissed=localStorage.getItem('clubq-pwnudge')==='1'; }catch(e){} if(LOCAL || !auth.session || hasPassword() || dismissed) return ''; return `<div class="card row between" style="border-color:var(--camel);margin-bottom:12px"><div><b style="color:var(--ink)">Set a password</b><div class="muted small">Next time you can sign in without waiting for an email.</div></div><span class="row"><button class="btn ghost sm" data-act="pwDismiss">Not now</button><button class="btn sm primary" data-act="pwOpen">Set a password</button></span></div>`; }
+function bookSheet(){ if(!state.book) return ''; const me=store.clients[state.clientSelf]; if(!me) return ''; const coaches=clientCoaches(me); const coach=state.book.coach||coaches[0]; const t=today(); const days=Array.from({length:21},(_,i)=>addDays(t,i)); const bal=creditBalance(me.id);
+  return `<div class="picker" data-act="bookClose"><div class="sheet"><header><div class="row between"><h2>Book a session</h2><button class="btn ghost sm" data-act="bookClose">Close</button></div>
+    <div class="row between" style="margin-top:6px"><span class="muted small">${bal} credit${bal===1?'':'s'} left · 1 per session</span>${coaches.length>1?`<span class="row" style="gap:4px">${coaches.map(e=>`<button class="hab" data-act="bookPickCoach" data-v="${esc(e)}" aria-pressed="${e===coach}">${esc(coachName(e))}</button>`).join('')}</span>`:`<span class="small">with ${esc(coachName(coach))}</span>`}</div></header>
+    <div class="results plain" style="padding:12px 16px">${days.map(d=>{ const av=availableSlots(coach,d); if(!av.length) return ''; return `<div class="bkday"><div class="bkd"><b>${DAYS[weekdayOf(d)-1]}</b> ${fmtShort(d)}${d===t?' · today':''}</div><div class="row" style="gap:6px">${av.map(x=>{ const sel=state.book.date===d && state.book.time===x.time; return `<button class="hab ${sel?'sel':''}" data-act="bookPick" data-date="${d}" data-time="${x.time}" aria-pressed="${sel}">${fmtTime12(x.time)}</button>`; }).join('')}</div></div>`; }).join('')||'<div class="empty">No free times in the next three weeks. Message your coach.</div>'}</div>
+    ${state.book.date?`<div class="bkconfirm row between"><span><b>${fmtDate(state.book.date)} · ${fmtTime12(state.book.time)}</b><div class="muted small">with ${esc(coachName(coach))} · uses 1 credit</div></span><button class="btn primary" data-act="bookConfirm">Confirm</button></div>`:''}
+  </div></div>`; }
+function foodSheet(){ const f=state.food; if(!f) return ''; const me=store.clients[state.clientSelf]; const label=(MEALS.find(([k])=>k===f.meal)||[])[1]||'Meal';
+  const pick=f.pick; const q=(f.q||'').trim().toLowerCase();
+  const mine=foodsFor(me.id).filter(x=>!q || (x.name+' '+(x.brand||'')).toLowerCase().includes(q)).slice(0,q?8:12);
+  const rows = (list, src) => list.map((x,i)=>`<button class="foodrow" data-act="foodPick" data-src="${src}" data-i="${i}"><span class="fn">${esc(x.name)}${x.brand?` <span class="muted small">${esc(x.brand)}</span>`:''}</span><span class="num small muted">${x.kcal!=null?Math.round(x.kcal)+' kcal':''}${x.pro!=null?' · '+Math.round(x.pro)+'g':''} <i>${x.per==='100g'?'/100g':esc(x.serving||'serving')}</i></span></button>`).join('');
+  let body='';
+  if(pick){ const grams = f.grams!=null ? +f.grams : (pick.servingG||100); const qty = f.qty!=null ? +f.qty : 1; const per100=pick.per==='100g'; const v = per100 ? foodKcal(pick, grams) : {kcal:pick.kcal*qty, pro:pick.pro*qty};
+    body=`<div class="stack" style="padding:12px 16px"><div><b style="color:var(--ink)">${esc(pick.name)}</b>${pick.brand?` <span class="muted small">${esc(pick.brand)}</span>`:''}<div class="muted small">${per100?`${Math.round(pick.kcal||0)} kcal, ${Math.round(pick.pro||0)}g protein per 100g${pick.servingG?` · one serving ${pick.servingG}g`:''}`:`${Math.round(pick.kcal||0)} kcal, ${Math.round(pick.pro||0)}g protein per ${esc(pick.serving||'serving')}`}</div></div>
+      <div class="row" style="gap:8px;align-items:flex-end">${per100?`<div class="field"><label>Grams</label><input type="text" inputmode="numeric" data-f="foodGrams" value="${grams}" style="width:90px"></div>${pick.servingG?`<button class="btn ghost sm" data-act="foodServing">1 serving (${pick.servingG}g)</button>`:''}`:`<div class="field"><label>How many</label><input type="text" inputmode="decimal" data-f="foodQty" value="${qty}" style="width:90px"></div>`}<div class="num" style="font-size:18px;font-weight:600;color:var(--ink)" id="foodCalc">${Math.round(v.kcal||0)} kcal · ${Math.round(v.pro||0)}g</div></div>
+      <div class="row between"><button class="btn ghost sm" data-act="foodBack">Back</button><button class="btn primary" data-act="foodAdd">Add to ${label}</button></div></div>`; }
+  else {
+    body=`<div class="stack" style="padding:12px 16px">
+      <div class="row" style="gap:6px"><button class="btn sm" data-act="foodScan">Scan barcode</button><label class="btn sm" style="cursor:pointer">Photo of label<input type="file" accept="image/*" capture="environment" data-f="foodPhoto" hidden></label><button class="btn sm" data-act="foodDescribe" aria-pressed="${!!f.describe}">Describe it</button></div>
+      ${f.scan?`<div class="scanbox"><video id="scanVideo" playsinline muted autoplay></video><div class="row between" style="margin-top:6px"><span class="muted small">Point at the barcode</span><span class="row" style="gap:6px"><input type="text" inputmode="numeric" data-f="foodBarcode" placeholder="or type the number" style="width:150px"><button class="btn ghost sm" data-act="foodBarcodeGo">Look up</button><button class="btn ghost sm" data-act="foodScanStop">Stop</button></span></div></div>`:''}
+      ${f.describe?`<div class="field"><label>What did you have?</label><textarea class="grow" rows="2" data-f="foodDesc" placeholder="e.g. chicken, rice and broccoli from Leon, medium">${esc(f.desc||'')}</textarea><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm primary" data-act="foodDescGo">Estimate</button></div></div>`:''}
+      ${f.busy?`<div class="muted small">${esc(f.busy)}</div>`:''}${f.error?`<div class="small" style="color:var(--danger)">${esc(f.error)}</div>`:''}
+      ${f.ai&&f.ai.length?`<div><label>From the ${f.aiKind==='photo'?'label':'description'}</label><div class="stack" style="gap:4px">${rows(f.ai,'ai')}</div></div>`:''}
+      ${mine.length?`<div><label>${q?'Your foods':'Recent and saved'}</label><div class="stack" style="gap:4px">${rows(mine,'mine')}</div></div>`:''}
+      ${q.length>=2?`<div><label>Search${f.searchSrc?' · '+esc(f.searchSrc):''}</label>${f.searching?'<div class="muted small">Searching…</div>':(f.results&&f.results.length?`<div class="stack" style="gap:4px">${rows(f.results,'results')}</div>`:f.results?'<div class="muted small">Nothing found. Try fewer words, scan the barcode, or describe it.</div>':'')}</div>`:''}
+      <div class="row between"><span class="muted small">Not there?</span><button class="btn ghost sm" data-act="foodCustom">Add your own</button></div>
+      ${f.custom?`<div class="card stack" style="gap:8px"><div class="field"><label>Name</label><input data-f="cfName" value="${esc(f.custom.name||'')}" placeholder="e.g. Mum's lasagne"></div><div class="row" style="gap:8px"><div class="field"><label>kcal</label><input type="text" inputmode="numeric" data-f="cfKcal" value="${esc(f.custom.kcal||'')}" style="width:80px"></div><div class="field"><label>Protein g</label><input type="text" inputmode="numeric" data-f="cfPro" value="${esc(f.custom.pro||'')}" style="width:80px"></div><div class="field"><label>Per</label><input data-f="cfServing" value="${esc(f.custom.serving||'')}" placeholder="serving / portion" style="width:120px"></div></div><div class="row" style="justify-content:flex-end"><button class="btn sm primary" data-act="foodCustomSave">Save and add</button></div></div>`:''}
+    </div>`; }
+  return `<div class="picker" data-act="foodClose"><div class="sheet"><header><div class="row between"><h2>Add to ${label}</h2><button class="btn ghost sm" data-act="foodClose">Close</button></div>${pick?'':`<input id="foodQ" data-f="foodQ" value="${esc(f.q||'')}" placeholder="Search foods, e.g. Greek yoghurt, M&S chicken" autocomplete="off" style="margin-top:8px">`}</header><div class="results plain">${body}</div></div></div>`; }
 function accountModal(){ if(!state.account) return ''; return `<div class="picker" data-act="accountClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>Account</h2><button class="btn ghost sm" data-act="accountClose">Close</button></div></header>
   <div class="stack" style="padding:16px">
     <div><label>Signed in as</label><div style="color:var(--ink)">${esc(auth.email)}</div></div>
     <div><label>Password</label><div class="muted small" style="margin-bottom:6px">${hasPassword()?'You sign in with a password on this account.':'No password set yet. You are signing in with emailed codes.'}</div><button class="btn sm" data-act="pwOpen">${hasPassword()?'Change password':'Set a password'}</button></div>
+    ${auth.client || state.clientSelf ? (()=>{ const me=store.clients[state.clientSelf]; if(!me) return ''; const p=mealPrefs(me); const sup=pushSupported(); const need=isIOS() && !isStandalone(); return `<div><label>Food reminders</label><div class="muted small" style="margin-bottom:8px">A nudge at each meal to log your food. Lunch and dinner also tell you what you have had so far.</div>
+      <div class="mtimes" style="margin-bottom:8px">${[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="time" data-f="mealTime" data-k="${k}" value="${esc(p.times[k])}"></div>`).join('')}</div>
+      <div class="row between"><span class="small">Reminders</span><button class="hab" data-act="mealRemind" aria-pressed="${p.remind}">${p.remind?'✓ On':'Off'}</button></div>
+      <div style="margin-top:8px">${!sup ? '<div class="muted small">This browser cannot show notifications.</div>' : need ? '<div class="muted small">To get notifications on iPhone, add ClubQ to your home screen first (share button, then Add to Home Screen) and turn them on from there.</div>' : state.pushOn ? `<div class="row between"><span class="small">Notifications on this phone: <b>on</b></span><button class="btn ghost sm" data-act="pushOff">Turn off</button></div>` : `<button class="btn sm primary" data-act="pushOn">Turn on notifications on this phone</button>${state.pushError?`<div class="small" style="color:var(--danger);margin-top:6px">${esc(state.pushError)}</div>`:''}`}</div></div>`; })() : ''}
     <div><label>Signing out</label><div class="muted small" style="margin-bottom:6px">You will need your password or an emailed code to get back in.</div><button class="btn ghost sm" data-act="signout">Sign out</button></div>
   </div></div></div>`; }
 function pwModal(){ if(!state.pw) return ''; return `<div class="picker" data-act="pwClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>${hasPassword()?'Change password':'Set a password'}</h2><button class="btn ghost sm" data-act="pwClose">Close</button></div></header>
@@ -684,7 +829,40 @@ function coachView(){
   if (state.page==='client' && state.clientId) return coachClient();
   if (state.page==='edit' && state.draft) return sessionEditor();
   if (state.page==='library') return libraryView();
+  if (state.page==='diary') return diaryView();
   return coachClients();
+}
+function diaryView(){
+  const me = auth.coach ? auth.coach.email : 'local@clubq'; const isAdmin = !auth.coach || auth.coach.role==='admin';
+  const coach = state.diaryCoach || me; const t=today(); const ws = state.diaryWeek || weekStart(t); const days=Array.from({length:7},(_,i)=>addDays(ws,i));
+  const coaches = (auth.coaches||[]).length ? auth.coaches : [{email:me, name:'Coach'}];
+  const slots = coachSlots(coach); const byDay = {}; slots.forEach(x=>(byDay[x.weekday]=byDay[x.weekday]||[]).push(x));
+  const blocks = Object.values(store.blocks||{}).filter(x=>x.coach===coach && x.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  return `
+  <button class="back" data-act="back">‹ Clients</button>
+  <div class="stack">
+    <div class="row between"><h1>Diary</h1>${isAdmin && coaches.length>1 ? `<select data-f="diaryCoach" style="width:auto">${coaches.map(c=>`<option value="${esc(c.email)}" ${c.email===coach?'selected':''}>${esc(c.name)}</option>`).join('')}</select>` : `<span class="muted">${esc(coachName(coach))}</span>`}</div>
+    <div class="row between"><h3>${ws===weekStart(t)?'This week':'Week of '+fmtShort(ws)}</h3><span class="row" style="gap:4px"><button class="btn ghost sm" data-act="diaryWeek" data-v="-1" aria-label="Previous week">‹</button>${ws!==weekStart(t)?`<button class="btn ghost sm" data-act="diaryWeek" data-v="0">Today</button>`:''}<button class="btn ghost sm" data-act="diaryWeek" data-v="1" aria-label="Next week">›</button></span></div>
+    <div class="week diary">${days.map((d,i)=>{ const bs=bookingsOn(coach,d); const blockedDay=Object.values(store.blocks||{}).some(x=>x.coach===coach && x.date===d && !x.time); return `<div class="day ${d===t?'today':''}"><div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span><span>${blockedDay?'<span class="pill">Off</span>':''}</span></div>
+      ${bs.length ? bs.map(b=>{ const c=store.clients[b.clientId]||{name:'?'}; return `<div class="bk ${b.status}"><span class="num">${fmtTime12(b.time)}</span><span class="bn">${esc(c.name)}</span>${b.status==='booked' ? (d<t || (d===t && hoursUntil(d,b.time)<0) ? `<span class="row" style="gap:4px"><button class="btn ghost sm" data-act="bkDone" data-id="${b.id}" title="Mark as done">✓</button><button class="btn ghost sm" data-act="bkNoShow" data-id="${b.id}" title="No show, credit kept">NS</button></span>` : `<button class="btn ghost sm" data-act="bkCancel" data-id="${b.id}" title="Cancel and refund the credit">✕</button>`) : `<span class="muted small">${BOOK_STATUS[b.status]||b.status}</span>`}</div>`; }).join('') : `<span class="muted small">${blockedDay?'':'No bookings'}</span>`}</div>`; }).join('')}</div>
+    <div class="cols">
+      <div class="stack">
+        <h3>Bookable times</h3>
+        <div class="card stack">
+          <div class="muted small">The fixed times clients can book with ${coach===me?'you':esc(coachName(coach))}, week after week. Block a date below for holidays.</div>
+          ${[1,2,3,4,5,6,7].map(wd=>`<div class="row between" style="align-items:flex-start"><b style="width:44px;color:var(--ink)">${DAYS[wd-1]}</b><span class="row" style="flex:1;gap:6px">${(byDay[wd]||[]).map(x=>`<span class="hab" style="padding:4px 8px">${fmtTime12(x.time)} <button class="x" data-act="slotRemove" data-id="${x.id}" aria-label="Remove">✕</button></span>`).join('')||'<span class="muted small">none</span>'}</span></div>`).join('')}
+          <div class="row" style="flex-wrap:nowrap;gap:6px;align-items:flex-end"><div class="field"><label>Day</label><select data-f="slotDay" style="width:auto">${[1,2,3,4,5,6,7].map(wd=>`<option value="${wd}" ${(+state.slotDay||1)===wd?'selected':''}>${DAYS[wd-1]}</option>`).join('')}</select></div><div class="field"><label>Time</label><input type="time" data-f="slotTime" value="${esc(state.slotTime||'06:15')}" style="width:auto"></div><div class="field"><label>Mins</label><input type="text" inputmode="numeric" data-f="slotMins" value="${esc(state.slotMins||'60')}" style="width:60px"></div><button class="btn sm" data-act="slotAdd" data-coach="${esc(coach)}">Add</button></div>
+        </div>
+      </div>
+      <div class="stack">
+        <h3>Blocked dates</h3>
+        <div class="card stack">
+          ${blocks.length?blocks.map(x=>`<div class="row between"><span>${fmtDate(x.date)}${x.time?' · '+fmtTime12(x.time):' · all day'}${x.note?` <span class="muted small">${esc(x.note)}</span>`:''}</span><button class="btn ghost sm" data-act="blockRemove" data-id="${x.id}">Remove</button></div>`).join(''):'<div class="muted small">Nothing blocked.</div>'}
+          <div class="row" style="flex-wrap:nowrap;gap:6px;align-items:flex-end"><div class="field"><label>Date</label><input type="date" data-f="blockDate" value="${esc(state.blockDate||t)}" style="width:auto"></div><div class="field"><label>Time (blank = all day)</label><input type="time" data-f="blockTime" value="${esc(state.blockTime||'')}" style="width:auto"></div><button class="btn sm" data-act="blockAdd" data-coach="${esc(coach)}">Block</button></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
 }
 function coachClients(){
   const all = Object.values(store.clients).sort((a,b)=>a.name.localeCompare(b.name));
@@ -692,11 +870,13 @@ function coachClients(){
   const hidden = all.length - cs.length;
   const t = today();
   const todays = Object.values(store.sessions).filter(s=>s.date===t && (store.clients[s.clientId]||{}).status!=='archived');
+  const low = cs.filter(c=>Object.values(store.credits||{}).some(x=>x.clientId===c.id) && creditBalance(c.id)<=1);
   return `
   <div class="stack">
+    ${low.length?`<div class="card" style="border-color:var(--camel)"><b style="color:var(--ink)">Credits running low</b><div class="muted small">${low.map(c=>`${esc(c.name)} (${creditBalance(c.id)})`).join(', ')}. Time to chase the next pack.</div></div>`:''}
     <div class="row between">
       <div><h1>Clients</h1><div class="muted small">${cs.length} active · ${todays.length} session${todays.length===1?'':'s'} today</div></div>
-      <div class="row"><button class="btn" data-act="library">Library</button><button class="btn primary" data-act="addClient">+ Client</button></div>
+      <div class="row"><button class="btn" data-act="diary">Diary</button><button class="btn" data-act="library">Library</button><button class="btn primary" data-act="addClient">+ Client</button></div>
     </div>
     ${state.adding ? `<div class="card stack"><div class="grid2"><div class="field"><label>Name</label><input id="newName" data-f="newName" value="${esc(state.newName||'')}" placeholder="Client name"></div><div class="field"><label>Goal (optional)</label><input data-f="newGoal" value="${esc(state.newGoal||'')}" placeholder="What are we working towards"></div><div class="field"><label>Login email</label><input data-f="newEmail" type="email" inputmode="email" value="${esc(state.newEmail||'')}" placeholder="The address they'll sign in with"></div></div><div class="row" style="justify-content:flex-end"><button class="btn" data-act="cancelAdd">Cancel</button><button class="btn primary" data-act="createClient">Add client</button></div></div>` : ''}
     <div class="list">
@@ -749,7 +929,7 @@ function coachClient(){
     </div>
     <div class="week">
       ${days.map((d,i)=>{ const ds=weekSessions.filter(s=>s.date===d); return `<div class="day ${d===t?'today':''}" data-date="${d}">
-        <div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span><span>${clipboard?`<button data-act="paste" data-id="${c.id}" data-date="${d}" title="Paste “${esc(clipboard.title||'Session')}” here" aria-label="Paste copied workout on ${DAYS[i]}">⎘</button>`:''}<button data-act="newSession" data-id="${c.id}" data-date="${d}" aria-label="Add session on ${DAYS[i]}">+</button></span></div>
+        <div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}${(()=>{ const bs=clientBookings(c.id).filter(b=>b.date===d && b.status==='booked'); return bs.length?` <span class="bkt">${bs.map(b=>fmtTime12(b.time)+' '+esc(coachName(b.coach).split(' ')[0])).join(', ')}</span>`:''; })()}</span><span>${clipboard?`<button data-act="paste" data-id="${c.id}" data-date="${d}" title="Paste “${esc(clipboard.title||'Session')}” here" aria-label="Paste copied workout on ${DAYS[i]}">⎘</button>`:''}<button data-act="newSession" data-id="${c.id}" data-date="${d}" aria-label="Add session on ${DAYS[i]}">+</button></span></div>
         ${ds.map(s=>`<div class="chiprow ${state.confirmDelChip===s.id?'confirm':''}"><button class="chip ${s.status==='done'?'done':''}" ${s.status!=='done'?'data-drag="1"':''} data-act="editSession" data-id="${s.id}" title="${s.status==='done'?'Completed':'Drag to another day'}"><span>${s.status==='done'?'✓ ':''}${esc(s.title||'Session')}</span></button><button class="chipcopy" data-act="copySession" data-id="${s.id}" title="Copy this workout" aria-label="Copy ${esc(s.title||'Session')}">⎘</button>${state.confirmDelChip===s.id?`<button class="chipcopy del" data-act="deleteSessionNow" data-id="${s.id}" title="Confirm delete">Delete</button><button class="chipcopy" data-act="cancelDelChip" title="Keep">Keep</button>`:`<button class="chipcopy" data-act="askDelChip" data-id="${s.id}" title="Delete this workout" aria-label="Delete ${esc(s.title||'Session')}">✕</button>`}</div>`).join('')}
       </div>`; }).join('')}
     </div>
@@ -877,6 +1057,20 @@ function profileTab(c){
           <div class="field"><label>Calories</label><input type="text" inputmode="numeric" data-f="target" data-k="calories" value="${tg.calories??''}" placeholder="kcal"></div>
           <div class="field"><label>Protein g</label><input type="text" inputmode="numeric" data-f="target" data-k="protein" value="${tg.protein??''}" placeholder="g"></div>
           <div class="field"><label>Steps</label><input type="text" inputmode="numeric" data-f="target" data-k="steps" value="${tg.steps??''}" placeholder="steps"></div>
+        </div>
+        <h3>Booking and credits</h3>
+        <div class="card stack">
+          ${(()=>{ const p=bookingPrefs(c); const coaches=(auth.coaches||[]).length?auth.coaches:[{email:auth.coach?auth.coach.email:'local@clubq', name:'Coach'}]; const bal=creditBalance(c.id); const led=creditLedger(c.id).slice(0,8);
+            return `<div><label>Can book with</label><div class="row" style="gap:8px"><button class="hab" data-act="bookCoachAny" aria-pressed="${p.coaches==='any'}">${p.coaches==='any'?'✓ ':''}Any coach</button>${coaches.map(co=>{ const on=p.coaches!=='any' && p.coaches.includes(co.email); return `<button class="hab" data-act="bookCoach" data-v="${esc(co.email)}" aria-pressed="${on}">${on?'✓ ':''}${esc(co.name)}</button>`; }).join('')}</div></div>
+            <div class="row" style="gap:12px;align-items:flex-end"><div class="field"><label>Free cancellation up to</label><span class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" inputmode="numeric" data-f="cancelHours" value="${p.cancelHours}" style="width:64px"><span class="small muted">hours before</span></span></div></div>
+            <div class="row between" style="align-items:flex-end"><div><label>Credits</label><div style="font-size:28px;font-weight:600;color:var(--ink)" class="num">${bal}</div><div class="muted small">sessions remaining</div></div><span class="row" style="flex-wrap:nowrap;gap:6px;align-items:flex-end"><div class="field"><label>Add</label><input type="text" inputmode="numeric" data-f="credAmt" value="${esc(state.credAmt||'')}" placeholder="e.g. 8" style="width:64px"></div><div class="field"><label>Note</label><input data-f="credNote" value="${esc(state.credNote||'')}" placeholder="Pack of 8, paid 3 Jan" style="width:180px"></div><button class="btn sm primary" data-act="credAdd">Add</button></span></div>
+            ${led.length?`<div class="stack" style="gap:4px"><label>Recent</label>${led.map(x=>`<div class="row between small"><span><span class="muted num">${fmtShort((x.createdAt||'').slice(0,10))}</span> ${x.reason==='booking'?'Booked':x.reason==='refund'?'Refunded':x.reason==='pack'?'Pack':x.reason}${x.note?` · ${esc(x.note)}`:''}${x.bookingId&&store.bookings[x.bookingId]?` · ${fmtShort(store.bookings[x.bookingId].date)} ${fmtTime12(store.bookings[x.bookingId].time)}`:''}</span><b class="num ${x.amount>0?'tg-on':''}">${x.amount>0?'+':''}${x.amount}</b></div>`).join('')}</div>`:''}`; })()}
+        </div>
+        <h3>Meal times and reminders</h3>
+        <div class="card stack">
+          <div class="muted small">Used for the food-logging reminders on their phone. The client can change these too.</div>
+          <div class="mtimes">${[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="time" data-f="mealTime" data-k="${k}" value="${esc(mealPrefs(c).times[k])}"></div>`).join('')}</div>
+          <div class="row between"><span class="small">Reminders for this client</span><button class="hab" data-act="mealRemind" aria-pressed="${mealPrefs(c).remind}">${mealPrefs(c).remind?'✓ On':'Off'}</button></div>
         </div>
         <h3>Check-in metrics</h3>
         <div class="card stack">
@@ -1086,18 +1280,26 @@ function clientView(){
       ${next.focus?`<p style="margin:6px 0 0;color:var(--ink-2)">Focus: ${esc(next.focus)}</p>`:''}
       <div style="margin-top:12px"><span class="btn primary">Start session</span></div>
     </button>` : '<div class="empty">Nothing planned yet. Your coach will add your next session here.</div>'}
+    ${(()=>{ const bal=creditBalance(me.id); const ups=clientBookings(me.id).filter(b=>b.status==='booked' && (b.date>t || (b.date===t && hoursUntil(b.date,b.time)>-1))); const any=Object.values(store.credits||{}).some(x=>x.clientId===me.id) || ups.length || clientCoaches(me).length; if(!any) return '';
+      return `<div class="card stack"><div class="row between"><b style="color:var(--ink)">Your sessions</b><span class="pill ${bal>0?'done':''}"><span class="num">${bal}</span> credit${bal===1?'':'s'}</span></div>
+        ${ups.length?`<div class="stack" style="gap:6px">${ups.map(b=>{ const late=hoursUntil(b.date,b.time)<cancelHours(me); return `<div class="row between bkrow"><span><b class="num">${fmtDate(b.date)} · ${fmtTime12(b.time)}</b><div class="muted small">with ${esc(coachName(b.coach))}</div></span>${state.confirmBk===b.id?`<span class="row" style="gap:6px"><button class="btn sm" data-act="bkKeep">Keep</button><button class="btn sm danger" data-act="bkClientCancel" data-id="${b.id}">${late?'Cancel, lose credit':'Cancel'}</button></span>`:`<button class="btn ghost sm" data-act="bkAsk" data-id="${b.id}">Cancel</button>`}</div>${state.confirmBk===b.id && late?`<div class="small" style="color:var(--danger)">Inside the ${cancelHours(me)} hour window, so this credit would not come back.</div>`:''}`; }).join('')}</div>`:'<div class="muted small">Nothing booked.</div>'}
+        <div class="row between"><span class="muted small">${bal>0?`Free cancellation up to ${cancelHours(me)} hours before.`:'No credits left. Your coach will add your next pack.'}</span><button class="btn sm primary" data-act="bookOpen" ${bal>0?'':'disabled'}>Book a session</button></div></div>`; })()}
     <div class="card stack checkin ${checkinComplete(m, me)?'complete':''}">
       <div class="row between"><span class="row" style="gap:8px"><b style="color:var(--ink)">Daily check-in</b>${checkinComplete(m, me)?'<span class="pill done">✓ Logged</span>':''}</span><span class="row" style="gap:6px"><button class="btn ghost sm" data-act="checkDate" data-v="-1" aria-label="Previous day">‹</button><span class="small num">${cd===t?'Today':fmtDate(cd)}</span><button class="btn ghost sm" data-act="checkDate" data-v="1" ${cd>=t?'disabled':''} aria-label="Next day">›</button></span></div>
       <div class="grid4">
-        ${metricDefs(me).map(([k,l,u,dec])=>`<div class="field"><label>${esc(l)}${u?' · '+esc(u):''}</label><input class="${m[k]!=null&&m[k]!==''?'filled':''}" type="text" inputmode="decimal" data-f="metric" data-k="${k}" data-date="${cd}" value="${m[k]??''}" placeholder="${targetOf(me,k)!=null?'of '+fmtNum(targetOf(me,k),dec):'–'}"></div>`).join('')}
+        ${metricDefs(me).filter(([k])=>k!=='calories'&&k!=='protein').map(([k,l,u,dec])=>`<div class="field"><label>${esc(l)}${u?' · '+esc(u):''}</label><input class="${m[k]!=null&&m[k]!==''?'filled':''}" type="text" inputmode="decimal" data-f="metric" data-k="${k}" data-date="${cd}" value="${m[k]??''}" placeholder="${targetOf(me,k)!=null?'of '+fmtNum(targetOf(me,k),dec):'–'}"></div>`).join('')}
       </div>
+      ${(()=>{ const defs=metricDefs(me); const hasC=defs.some(([k])=>k==='calories'), hasP=defs.some(([k])=>k==='protein'); if(!hasC&&!hasP) return ''; const ms=m.meals||{}; const tc=targetOf(me,'calories'), tp=targetOf(me,'protein'); const sc=mealSum(m,'cal'), sp=mealSum(m,'pro');
+        return `<div class="meals"><div class="mh"><span>Food</span>${hasC?'<span>kcal</span>':''}${hasP?'<span>Protein g</span>':''}</div>
+        ${MEALS.map(([k,l])=>{ const v=ms[k]||{}; return `<div class="mr" data-meal="${k}"><label>${l} <button class="plus" data-act="foodOpen" data-meal="${k}" data-date="${cd}" aria-label="Add food to ${l}">+</button></label>${hasC?`<input class="${v.cal!=null&&v.cal!==''?'filled':''}" type="text" inputmode="numeric" data-f="meal" data-meal="${k}" data-k="cal" data-date="${cd}" value="${v.cal??''}" placeholder="–" aria-label="${l} calories">`:''}${hasP?`<input class="${v.pro!=null&&v.pro!==''?'filled':''}" type="text" inputmode="numeric" data-f="meal" data-meal="${k}" data-k="pro" data-date="${cd}" value="${v.pro??''}" placeholder="–" aria-label="${l} protein">`:''}</div>${(()=>{ const items=mealItems(m,k); return items.length?`<div class="mitems">${items.map((it,i)=>`<span class="mi"><span>${esc(it.n)}${it.q?` <i>${esc(it.q)}</i>`:''}</span><span class="num muted">${Math.round(it.kcal||0)}</span><button class="x" data-act="foodRemove" data-meal="${k}" data-i="${i}" data-date="${cd}" aria-label="Remove">✕</button></span>`).join('')}</div>`:''; })()}`; }).join('')}
+        <div class="mr total"><label>Today</label>${hasC?`<span class="num" id="mealTotCal">${sc!=null?fmtNum(sc,0):'–'}${tc?` <i class="muted">of ${fmtNum(tc,0)}</i>`:''}</span>`:''}${hasP?`<span class="num" id="mealTotPro">${sp!=null?fmtNum(sp,0):'–'}${tp?` <i class="muted">of ${fmtNum(tp,0)}</i>`:''}</span>`:''}</div></div>`; })()}
       ${habits.length?`<div class="row" style="gap:8px">${habits.map(h=>`<button class="hab" data-act="habitTick" data-id="${h.id}" data-date="${cd}" aria-pressed="${!!(m.habits&&m.habits[h.id])}">${m.habits&&m.habits[h.id]?'✓ ':''}${esc(h.name)}</button>`).join('')}</div>`:''}
       <div class="field"><label>Notes (optional)</label><textarea rows="2" data-f="metric" data-k="notes" data-date="${cd}" placeholder="Sleep, travel, a big dinner, how you feel">${esc(m.notes||'')}</textarea></div>
       <div class="muted small num">This week: ${wk.logged} day${wk.logged===1?'':'s'} logged${metricDefs(me).map(([k,l,u,dec])=>wk[k]!=null?` · ${fmtNum(wk[k],dec)}${u?' '+esc(u):''}${k==='weight'||k==='calories'?'':' '+esc(l.toLowerCase())}`:'').join('')}</div>
     </div>
     ${(()=>{ const cw=state.cweek||weekStart(t); const days=Array.from({length:7},(_,i)=>addDays(cw,i)); const wkS=ss.filter(x=>x.date>=cw && x.date<=days[6]).sort((a,b)=>a.date.localeCompare(b.date)); const st=x=>x.status==='done'?'done':(x.date<t?'missed':'planned');
       return `<div class="row between"><h3>${cw===weekStart(t)?'This week':'Week of '+fmtShort(cw)}</h3><span class="row" style="gap:4px"><button class="btn ghost sm" data-act="cweek" data-v="-1" aria-label="Previous week">‹</button>${cw!==weekStart(t)?`<button class="btn ghost sm" data-act="cweekToday">Today</button>`:''}<button class="btn ghost sm" data-act="cweek" data-v="1" aria-label="Next week">›</button></span></div>
-      <div class="week">${days.map((d,i)=>{ const ds=ss.filter(x=>x.date===d); return `<div class="day ${d===t?'today':''}" data-date="${d}"><div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span></div>${ds.length?ds.map(x=>`<button class="chip ${st(x)==='done'?'done':''} ${st(x)==='missed'?'missed':''}" data-act="openSession" data-id="${x.id}" ${st(x)!=='done'?'data-drag="1"':''}><span>${st(x)==='done'?'✓ ':''}${esc(x.title||'Session')}</span></button>`).join(''):'<span class="muted small">Rest</span>'}</div>`; }).join('')}</div>
+      <div class="week">${days.map((d,i)=>{ const ds=ss.filter(x=>x.date===d); return `<div class="day ${d===t?'today':''}" data-date="${d}"><div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span></div>${(()=>{ const bs=clientBookings(me.id).filter(b=>b.date===d && b.status==='booked'); return bs.map(b=>`<div class="chip bkchip"><span>${fmtTime12(b.time)} · ${esc(coachName(b.coach).split(' ')[0])}</span></div>`).join(''); })()}${ds.length?ds.map(x=>`<button class="chip ${st(x)==='done'?'done':''} ${st(x)==='missed'?'missed':''}" data-act="openSession" data-id="${x.id}" ${st(x)!=='done'?'data-drag="1"':''}><span>${st(x)==='done'?'✓ ':''}${esc(x.title||'Session')}</span></button>`).join(''):(clientBookings(me.id).some(b=>b.date===d && b.status==='booked')?'':'<span class="muted small">Rest</span>')}</div>`; }).join('')}</div>
       `; })()}
     ${ms.length>1 ? clientCharts(me).map(k=>{ const def=metricDefs(me).find(x=>x[0]===k); if(!def) return ''; const [key,l,u,dec]=def; return `<h3>${esc(l)} · 8 weeks</h3><div class="card chart">${lineChart(ms.map(x=>({date:x.date,v:x[key]})),{id:'cc_'+key,unit:u,dec,label:l,target:targetOf(me,key)})}</div>`; }).join('') : ''}
     ${metricsFor(me.id).length ? `<h3>Your weeks</h3>${weeklyTable(me.id, tg, 6)}`:''}
@@ -1164,6 +1366,32 @@ ${restLine(it)}<div class="hist">${h.last?(h.last.cardio?`<span class="hl">Last<
   </div>`;
 }
 
+/* ---------------- food engine ---------------- */
+let foodTimer=null, scanner=null;
+const OFF='https://world.openfoodfacts.org';
+function offToFood(p){ const n=p.nutriments||{}; const kcal=n['energy-kcal_100g']??(n['energy_100g']?n['energy_100g']/4.184:null); const pro=n['proteins_100g']; const sg=parseFloat(p.serving_quantity)||null; return {id:'off_'+p.code, name:p.product_name||p.product_name_en||'Unnamed', brand:(p.brands||'').split(',')[0].trim(), serving:p.serving_size||'', servingG:sg, kcal:kcal==null?null:+kcal, pro:pro==null?null:+pro, per:'100g', barcode:p.code, source:'off', uses:0}; }
+async function fnCall(name, body){ if(!FOOD_FN || !store.sb) throw new Error('no fn'); const { data, error } = await store.sb.functions.invoke(name, {body}); if(error) throw error; return data; }
+async function searchFoods(q){ const f=state.food; if(!f) return; q=(q||'').trim(); if(q.length<2){ f.results=null; f.searching=false; return; } f.searching=true; f.results=null; f.searchSrc=''; renderFoodSheet(); const my=q;
+  try{ let list=null, src='';
+    try{ const d=await fnCall('food-search',{q}); if(d && Array.isArray(d.foods)){ list=d.foods; src=d.source||''; } }catch(e){}
+    if(!list){ const r=await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&tagtype_0=countries&tag_contains_0=contains&tag_0=united-kingdom&fields=code,product_name,product_name_en,brands,nutriments,serving_size,serving_quantity`); const j=await r.json(); list=(j.products||[]).map(offToFood).filter(x=>x.kcal!=null); src='Open Food Facts'; }
+    if(state.food && state.food.q.trim()===my){ state.food.results=list; state.food.searchSrc=src; state.food.searching=false; renderFoodSheet(); }
+  }catch(e){ if(state.food){ state.food.results=[]; state.food.searching=false; state.food.error='Search is not reachable right now. Scan, describe, or add your own.'; renderFoodSheet(); } }
+}
+async function lookupBarcode(code){ const f=state.food; if(!f) return; f.busy='Looking up '+code+'…'; f.error=''; renderFoodSheet(); try{ let food=null; try{ const d=await fnCall('food-search',{barcode:code}); if(d && d.foods && d.foods[0]) food=d.foods[0]; }catch(e){} if(!food){ const r=await fetch(`${OFF}/api/v2/product/${code}.json?fields=code,product_name,product_name_en,brands,nutriments,serving_size,serving_quantity`); const j=await r.json(); if(j.status===1 && j.product) food=offToFood(j.product); } stopScan(); f.scan=false; f.busy=''; if(food && food.kcal!=null){ f.pick=food; f.grams=null; } else f.error='That barcode is not in the database yet. Try the label photo instead.'; render(); }catch(e){ f.busy=''; f.error='Could not look that up. Try the label photo.'; render(); } }
+async function startScan(){ const f=state.food; f.scan=true; f.error=''; render(); await new Promise(r=>setTimeout(r,50)); const video=$('#scanVideo'); if(!video) return;
+  try{ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}}); video.srcObject=stream; scanner={stream, timer:null};
+    if('BarcodeDetector' in window){ const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']}); scanner.timer=setInterval(async()=>{ if(!scanner) return; try{ const codes=await det.detect(video); if(codes.length){ const v=codes[0].rawValue; stopScan(); lookupBarcode(v); } }catch(e){} },400); }
+    else { if(!window.ZXingBrowser){ await new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); } const reader=new ZXingBrowser.BrowserMultiFormatReader(); scanner.reader=reader; reader.decodeFromStream(stream, video, (result)=>{ if(result && scanner){ const v=result.getText(); stopScan(); lookupBarcode(v); } }); }
+  }catch(e){ f.error='Camera not available here. Type the barcode number instead.'; f.scan=true; render(); } }
+function stopScan(){ if(!scanner) return; try{ clearInterval(scanner.timer); if(scanner.reader && scanner.reader.stopContinuousDecode) scanner.reader.stopContinuousDecode(); scanner.stream.getTracks().forEach(t=>t.stop()); }catch(e){} scanner=null; }
+function photoFood(file){ const f=state.food; if(!f) return; const img=new Image(); const url=URL.createObjectURL(file); img.onload=()=>{ const max=1280; const sc=Math.min(1, max/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url); aiFood({image:cv.toDataURL('image/jpeg',0.85).split(',')[1]}, 'photo'); }; img.src=url; }
+async function aiFood(body, kind){ const f=state.food; if(!f) return; if(kind==='text' && !body.text){ toast('Describe what you had first'); return; } f.busy= kind==='photo' ? 'Reading the label…' : 'Estimating…'; f.error=''; f.ai=null; renderFoodSheet(); try{ const d=await fnCall('food-ai', body); const items=(d&&d.items||[]).map(x=>({id:'ai_'+uid('a'), name:x.name||'Food', brand:x.brand||'', serving:x.serving||'portion', servingG:null, kcal:+x.kcal||0, pro:+x.protein||0, per:'serving', source:'ai', uses:0})); f.busy=''; f.ai=items; f.aiKind=kind; if(!items.length) f.error='Could not read anything useful. Try a clearer photo of the nutrition table.'; renderFoodSheet(); }catch(e){ f.busy=''; f.error = (!store.sb||/no fn/.test(String(e.message||e))) ? 'Photo and description need the food-ai function set up in Supabase.' : 'Could not reach the food reader. Try again in a moment.'; renderFoodSheet(); } }
+function renderFoodSheet(){ const sheet=document.querySelector('.picker[data-act="foodClose"]'); if(!sheet){ render(); return; } const q=$('#foodQ'); const pos=q?[q.selectionStart,q.selectionEnd]:null; const wrap=document.createElement('div'); wrap.innerHTML=foodSheet(); sheet.replaceWith(wrap.firstElementChild); const q2=$('#foodQ'); if(q && q2 && document.activeElement!==q2 && !state.food.pick){ q2.focus(); try{ q2.setSelectionRange(pos[0],pos[1]); }catch(e){} } }
+function addFoodToMeal(){ const f=state.food; const p=f.pick; if(!p) return; const per100=p.per==='100g'; const grams = f.grams!=null ? +f.grams : (p.servingG||100); const qty = f.qty!=null ? +f.qty : 1; const v = per100 ? foodKcal(p, grams) : {kcal:(p.kcal||0)*qty, pro:(p.pro||0)*qty};
+  const cid=state.clientSelf; const m=mdoc(cid, f.date); m.meals=m.meals||{}; const mm=m.meals[f.meal]=Object.assign({},m.meals[f.meal]||{}); mm.items=(mm.items||[]).concat([{n:p.name+(p.brand?' ('+p.brand+')':''), q: per100?grams+'g':(qty!==1?qty+' × ':'')+(p.serving||'serving'), kcal:Math.round(v.kcal||0), pro:Math.round((v.pro||0)*10)/10}]); mm.cal=Math.round((+mm.cal||0)+(v.kcal||0)); mm.pro=Math.round((+mm.pro||0)+(v.pro||0)); recomputeMeals(m); store.put('metrics', m);
+  const saved = p.id && store.foods[p.id] ? store.foods[p.id] : Object.values(store.foods||{}).find(x=>x.clientId===cid && x.name===p.name && (x.brand||'')===(p.brand||'')); const row = saved ? Object.assign({},saved,{uses:(saved.uses||0)+1, lastUsed:today()}) : Object.assign({},p,{id:uid('f'), clientId:cid, uses:1, lastUsed:today()}); delete row.grams; store.put('foods', row);
+  state.food=null; toast(`Added to ${(MEALS.find(([k])=>k===f.meal)||[])[1]}`); render(); }
 /* ---------------- actions ---------------- */
 function cloneItems(items, useLastLoad){ return normaliseGroups((items||[]).map(it=>{ const ts = useLastLoad ? topSet(it) : null; const base={name:exName(it), exerciseId:it.exerciseId||undefined, group:it.group||'', unit:unitOf(it), loadUnit:luOf(it), sets:it.sets, reps:it.reps, load: ts ? ts.load : it.load, rpe:it.rpe??null, rest:it.rest??null, warmup:+it.warmup||0, note:it.note||'', done:[]}; if(isCardio(it)) return Object.assign(base,{kind:'cardio', cardio:JSON.parse(JSON.stringify(it.cardio||{}))}); base.setsRx=Array.from({length:+it.sets||1},(_,k)=>{ const r=rxOf(it,k); const p=useLastLoad?(it.done||[])[k]:null; return {reps:r.reps, load: p&&p.ok&&p.load!=null&&p.load!=='' ? +p.load : r.load, rpe:r.rpe}; }); base.reps=base.setsRx[0].reps; base.load=base.setsRx[0].load; base.rpe=base.setsRx[0].rpe; return base; })); }
 document.addEventListener('click', e => {
@@ -1174,6 +1402,40 @@ document.addEventListener('click', e => {
     case 'mode': if(!auth.coach) return; state.mode = el.dataset.v; try{localStorage.setItem('clubq-mode',state.mode);}catch(x){} state.page = state.mode==='coach' ? 'clients' : (state.clientSelf?'today':'pick'); state.draft=null; state.picker=null; render(); break;
     case 'back': go('clients',{clientId:null}); break;
     case 'library': go('library'); break;
+    case 'diary': go('diary'); break;
+    case 'diaryWeek': state.diaryWeek = el.dataset.v==='0' ? weekStart(today()) : addDays(state.diaryWeek||weekStart(today()), 7*+el.dataset.v); render(); break;
+    case 'slotAdd': { const tm=state.slotTime||'06:15'; if(!/^\d\d:\d\d$/.test(tm)){ toast('Pick a time'); return; } const o={id:uid('sl'), coach:el.dataset.coach, weekday:+state.slotDay||1, time:tm, minutes:Math.max(15,+state.slotMins||60), active:true}; if(Object.values(store.slots).some(x=>x.coach===o.coach && x.weekday===o.weekday && x.time===o.time)){ toast('Already there'); return; } store.put('slots', o); break; }
+    case 'slotRemove': store.remove('slots', id); break;
+    case 'blockAdd': { const d=state.blockDate||today(); const tm=(state.blockTime||'').trim(); store.put('blocks', {id:uid('bl'), coach:el.dataset.coach, date:d, time:/^\d\d:\d\d$/.test(tm)?tm:null, note:''}); state.blockTime=''; break; }
+    case 'blockRemove': store.remove('blocks', id); break;
+    case 'bkCancel': store.cancelBooking(id, 'refund'); break;
+    case 'bkNoShow': store.cancelBooking(id, 'no_show'); break;
+    case 'bkDone': { const b=store.bookings[id]; if(b){ b.status='done'; store.put('bookings', b); } break; }
+    case 'bookCoachAny': { const c=store.clients[state.clientId]; const p=bookingPrefs(c); saveTargets(c,{booking:{coaches:'any', cancelHours:p.cancelHours}}); break; }
+    case 'bookCoach': { const c=store.clients[state.clientId]; const p=bookingPrefs(c); let arr = p.coaches==='any' ? [] : p.coaches.slice(); const v=el.dataset.v; arr = arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat([v]); saveTargets(c,{booking:{coaches:arr.length?arr:'any', cancelHours:p.cancelHours}}); break; }
+    case 'credAdd': { const c=store.clients[state.clientId]; const n=Math.round(+state.credAmt||0); if(!n){ toast('How many credits?'); return; } const o={id:uid('cr'), clientId:c.id, amount:n, reason:n>0?'pack':'adjust', note:(state.credNote||'').trim(), by:auth.email, createdAt:new Date().toISOString()}; state.credAmt=''; state.credNote=''; store.put('credits', o); toast(`${n>0?'+':''}${n} credits for ${c.name.split(' ')[0]}`); break; }
+    case 'bookOpen': state.book={coach:clientCoaches(store.clients[state.clientSelf])[0]}; render(); break;
+    case 'bookClose': if (el.classList.contains('picker') && e.target!==el) return; state.book=null; render(); break;
+    case 'bookPickCoach': state.book.coach=el.dataset.v; state.book.date=null; state.book.time=null; render(); break;
+    case 'bookPick': state.book.date=el.dataset.date; state.book.time=el.dataset.time; render(); setTimeout(()=>{ const c=document.querySelector('.bkconfirm'); if(c) c.scrollIntoView({block:'nearest'}); },30); break;
+    case 'bookConfirm': { const b=state.book; store.book(state.clientSelf, b.coach, b.date, b.time).then(r=>{ if(r){ state.book=null; toast(`Booked ${fmtDate(b.date)} at ${fmtTime12(b.time)}`); render(); } }); break; }
+    case 'bkAsk': state.confirmBk=id; render(); break;
+    case 'bkKeep': state.confirmBk=null; render(); break;
+    case 'bkClientCancel': state.confirmBk=null; store.cancelBooking(id, 'cancel').then(ok=>{ if(ok) toast('Cancelled'); }); break;
+    case 'foodOpen': state.food={meal:el.dataset.meal, date:el.dataset.date, q:''}; render(); setTimeout(()=>{ const q=$('#foodQ'); if(q) q.focus(); },30); break;
+    case 'foodClose': if (el.classList.contains('picker') && e.target!==el) return; stopScan(); state.food=null; render(); break;
+    case 'foodBack': state.food.pick=null; state.food.grams=null; state.food.qty=null; render(); break;
+    case 'foodPick': { const f=state.food; const list = el.dataset.src==='mine' ? foodsFor(store.clients[state.clientSelf].id).filter(x=>!(f.q||'').trim() || (x.name+' '+(x.brand||'')).toLowerCase().includes((f.q||'').trim().toLowerCase())).slice(0,(f.q||'').trim()?8:12) : el.dataset.src==='ai' ? f.ai : f.results; const x=list[+el.dataset.i]; if(!x) return; stopScan(); f.pick=Object.assign({},x); f.grams=null; f.qty=null; render(); break; }
+    case 'foodServing': state.food.grams=state.food.pick.servingG; render(); break;
+    case 'foodAdd': addFoodToMeal(); break;
+    case 'foodRemove': { const cid=state.clientSelf, date=el.dataset.date, meal=el.dataset.meal, i=+el.dataset.i; const m=mdoc(cid,date); const mm=(m.meals||{})[meal]; if(!mm||!mm.items) return; const it=mm.items.splice(i,1)[0]; if(it){ if(it.kcal!=null) mm.cal=Math.max(0,Math.round((+mm.cal||0)-it.kcal)); if(it.pro!=null) mm.pro=Math.max(0,Math.round((+mm.pro||0)-it.pro)); } if(!mm.items.length){ delete mm.items; if(!mm.cal) delete mm.cal; if(!mm.pro) delete mm.pro; if(!Object.keys(mm).length) delete m.meals[meal]; } recomputeMeals(m); if(!Object.keys(m.meals).length){ m.calories=null; m.protein=null; } store.put('metrics', m); break; }
+    case 'foodScan': startScan(); break;
+    case 'foodScanStop': stopScan(); state.food.scan=false; render(); break;
+    case 'foodBarcodeGo': { const code=(state.food.barcode||'').replace(/\D/g,''); if(code.length<8){ toast('Type the full barcode'); return; } lookupBarcode(code); break; }
+    case 'foodDescribe': state.food.describe=!state.food.describe; render(); setTimeout(()=>{ const t=document.querySelector('textarea[data-f="foodDesc"]'); if(t) t.focus(); },30); break;
+    case 'foodDescGo': aiFood({text:(state.food.desc||'').trim()}, 'text'); break;
+    case 'foodCustom': state.food.custom=state.food.custom||{}; render(); break;
+    case 'foodCustomSave': { const c=state.food.custom||{}; if(!(c.name||'').trim() || c.kcal===''||c.kcal==null){ toast('Name and calories at least'); return; } const x={id:uid('f'), clientId:state.clientSelf, name:c.name.trim(), brand:'', serving:(c.serving||'serving').trim(), servingG:null, kcal:+c.kcal||0, pro:+c.pro||0, per:'serving', barcode:'', source:'custom', uses:0, lastUsed:today()}; state.food.pick=x; state.food.custom=null; render(); break; }
     case 'libCat': state.lib=state.lib||{}; state.lib.cat=el.dataset.v; render(); break;
     case 'libClear': state.lib={cat:(state.lib||{}).cat||''}; render(); break;
     case 'libEdit': state.libEdit=!state.libEdit; render(); break;
@@ -1261,6 +1523,9 @@ document.addEventListener('click', e => {
     case 'chartModal': state.chartModal=el.dataset.v; render(); break;
     case 'closeModal': if (el.classList.contains('picker') && e.target!==el) return; state.chartModal=null; render(); break;
     case 'addMetric': { const c=store.clients[state.clientId]; const name=(state.cmName||'').trim(); if(!name){ toast('Name the metric'); return; } const t=(state.cmTarget||'').trim(); saveTargets(c,{custom:customMetrics(c).concat([{id:uid('m').replace(/[^a-z0-9]/gi,'').slice(0,12), name, unit:(state.cmUnit||'').trim(), dec:1, target:t===''?null:+t}])}); state.cmName=''; state.cmUnit=''; state.cmTarget=''; break; }
+    case 'mealRemind': { const c = state.mode==='client' ? store.clients[state.clientSelf] : store.clients[state.clientId]; const p=mealPrefs(c); saveTargets(c,{meals:{times:p.times, remind:!p.remind}}); break; }
+    case 'pushOn': store.subscribePush(); break;
+    case 'pushOff': store.unsubscribePush(); break;
     case 'metricToggle': { const c=store.clients[state.clientId]; const k=el.dataset.v; const hid=hiddenMetrics(c); const next=hid.includes(k)?hid.filter(x=>x!==k):hid.concat([k]); saveTargets(c,{hidden:next, charts:clientCharts(c).filter(x=>x!==k||!next.includes(k))}); break; }
     case 'removeMetric': { const c=store.clients[state.clientId]; saveTargets(c,{custom:customMetrics(c).filter(x=>x.id!==id), charts:clientCharts(c).filter(k=>k!=='x_'+id)}); break; }
     case 'chartToggle': { const c=store.clients[state.clientId]; const cur=clientCharts(c); const k=el.dataset.v; const next=cur.includes(k)?cur.filter(x=>x!==k):cur.concat([k]); saveTargets(c,{charts:next.length?next:['weight']}); break; }
@@ -1308,8 +1573,17 @@ document.addEventListener('input', e => {
   if (f==='cmName'){ state.cmName=el.value; return; } if (f==='cmUnit'){ state.cmUnit=el.value; return; } if (f==='cmTarget'){ state.cmTarget=el.value; return; } if (f==='injText'){ state.injText=el.value; return; }
   if (f==='habitDays'){ state.habitDays=el.value; return; }
   if (f==='intake'){ const me=store.clients[state.clientSelf]; state.intakeDraft=state.intakeDraft||Object.assign({}, me&&me.intake?me.intake.answers:{}); state.intakeDraft[el.dataset.k]=el.value; return; }
+  if (f==='meal'){ const cid=state.clientSelf, date=el.dataset.date, meal=el.dataset.meal, k=el.dataset.k, v=el.value===''?null:+el.value; el.classList.toggle('filled', el.value!==''); const m=mdoc(cid,date); m.meals=m.meals||{}; m.meals[meal]=Object.assign({},m.meals[meal]||{}); if(v==null) delete m.meals[meal][k]; else m.meals[meal][k]=v; if(!Object.keys(m.meals[meal]).length) delete m.meals[meal]; recomputeMeals(m); if(!Object.keys(m.meals).length){ if(k==='cal') m.calories=null; else m.protein=null; } store.metrics[m.id]=m;
+    const me=store.clients[cid]; const tc=targetOf(me,'calories'), tp=targetOf(me,'protein'); const sc=mealSum(m,'cal'), sp=mealSum(m,'pro'); const ec=$('#mealTotCal'); if(ec) ec.innerHTML=(sc!=null?fmtNum(sc,0):'–')+(tc?` <i class="muted">of ${fmtNum(tc,0)}</i>`:''); const ep=$('#mealTotPro'); if(ep) ep.innerHTML=(sp!=null?fmtNum(sp,0):'–')+(tp?` <i class="muted">of ${fmtNum(tp,0)}</i>`:'');
+    clearTimeout(metricTimer); metricTimer=setTimeout(()=>{ const live=store.metrics[m.id]||m; store.put('metrics',live); },600); return; }
   if (f==='metric'){ const cid=state.clientSelf, date=el.dataset.date, k=el.dataset.k, v= k==='notes' ? el.value : (el.value===''?null:+el.value); if(k!=='notes') el.classList.toggle('filled', el.value!==''); clearTimeout(metricTimer); metricTimer=setTimeout(()=>{ const m=mdoc(cid,date); m[k]=v; store.put('metrics',m); },500); return; }
   if (f==='cintake'){ const k=el.dataset.k, v=el.value; clearTimeout(metaTimer); metaTimer=setTimeout(()=>{ const c=store.clients[state.clientId]; if(!c) return; c.intake=c.intake||{answers:{}, completedAt:today()}; c.intake.answers=Object.assign({},c.intake.answers||{}); c.intake.answers[k]=v; c.intake.updatedAt=today(); c.intake.filledBy='coach'; store.put('clients',c); },600); return; }
+  if (f==='cancelHours'){ const c=store.clients[state.clientId]; if(!c) return; clearTimeout(metaTimer); metaTimer=setTimeout(()=>{ const p=bookingPrefs(c); saveTargets(c,{booking:{coaches:p.coaches, cancelHours:Math.max(0,+el.value||0)}}); },500); return; }
+  if (['credAmt','credNote','slotDay','slotTime','slotMins','blockDate','blockTime','foodBarcode','foodDesc'].includes(f)){ state[f==='foodBarcode'?'_':f]=el.value; if(f==='foodBarcode') state.food.barcode=el.value; if(f==='foodDesc') state.food.desc=el.value; return; }
+  if (f==='foodQ'){ state.food.q=el.value; clearTimeout(foodTimer); foodTimer=setTimeout(()=>searchFoods(el.value),350); return; }
+  if (f==='foodGrams' || f==='foodQty'){ const p=state.food.pick; if(!p) return; if(f==='foodGrams') state.food.grams=el.value; else state.food.qty=el.value; const v = p.per==='100g' ? foodKcal(p, +el.value||0) : {kcal:(p.kcal||0)*(+el.value||0), pro:(p.pro||0)*(+el.value||0)}; const o=$('#foodCalc'); if(o) o.textContent=`${Math.round(v.kcal||0)} kcal · ${Math.round(v.pro||0)}g`; return; }
+  if (f==='cfName'||f==='cfKcal'||f==='cfPro'||f==='cfServing'){ state.food.custom=state.food.custom||{}; state.food.custom[{cfName:'name',cfKcal:'kcal',cfPro:'pro',cfServing:'serving'}[f]]=el.value; return; }
+  if (f==='mealTime'){ const c = state.mode==='client' ? store.clients[state.clientSelf] : store.clients[state.clientId]; if(!c || !/^\d\d:\d\d$/.test(el.value)) return; clearTimeout(metaTimer); metaTimer=setTimeout(()=>{ const p=mealPrefs(c); p.times[el.dataset.k]=el.value; saveTargets(c,{meals:{times:p.times, remind:p.remind}}); },400); return; }
   if (f==='kpiReps'){ clearTimeout(metaTimer); metaTimer=setTimeout(()=>{ const c=store.clients[state.clientId]; if(!c) return; const arr=kpisOf(c).map(k=>Object.assign({},k)); const k=arr[+el.dataset.i]; if(k){ k.reps=Math.max(1,+el.value||5); saveKpis(c,arr); } },500); return; }
   if (f==='clientGoal' || f==='clientEmail' || f==='target'){ clearTimeout(metaTimer); metaTimer=setTimeout(()=>{ const c=store.clients[state.clientId]; if(!c) return; if(f==='clientGoal') c.goal=el.value.trim(); else if(f==='clientEmail') c.email=el.value.trim().toLowerCase(); else { c.targets=Object.assign({},c.targets||{}); c.targets[el.dataset.k]=el.value===''?null:+el.value; } store.put('clients',c); },500); return; }
   if (f==='pickQ'){ state.picker.q=el.value; const r=$('#pickResults'); if(r) r.innerHTML=pickerResults(); return; }
@@ -1376,6 +1650,9 @@ document.addEventListener('change', e => {
     else toast(`Now logging in ${luSfx(to)}. Numbers were not changed.`);
     it.loadUnit=to; store.put('sessions',s); return; }
   if(el.dataset.f==='rest' && el.tagName==='SELECT' && state.draft){ const it=state.draft.items[+el.dataset.i]; it.rest=el.value===''?null:+el.value; return; }
+  if(el.dataset.f==='diaryCoach'){ state.diaryCoach=el.value; render(); return; }
+  if(el.dataset.f==='slotDay'){ state.slotDay=el.value; return; }
+  if(el.dataset.f==='foodPhoto' && el.files && el.files[0]){ photoFood(el.files[0]); return; }
   if(el.dataset.f==='kpiMetric' && el.tagName==='SELECT'){ const c=store.clients[state.clientId]; if(!c) return; const arr=kpisOf(c).map(k=>Object.assign({},k)); arr[+el.dataset.i].metric=el.value; saveKpis(c,arr); return; }
   if(el.dataset.f==='warmup' && el.tagName==='SELECT' && state.draft){ const it=state.draft.items[+el.dataset.i]; it.warmup=+el.value||0; return; }
   if(el.dataset.f==='unit' && state.draft){ const it=state.draft.items[+el.dataset.i]; it.unit=el.value; render(); return; }

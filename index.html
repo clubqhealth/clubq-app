@@ -11,12 +11,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>ClubQ Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://peovkcegrshjgcbmgktu.supabase.co">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 <style>
 /* ClubQ palette: off-white surface, espresso display and buttons, charcoal body, taupe lines, camel as a trace. Single theme by brand. */
 :root{
   --bg:#FAF9F6; --surface:#FFFFFF; --surface-2:#F1EEE9; --line:#D1CBC5;
-  --ink:#3C2A1E; --ink-2:#544F50; --ink-3:#8B8485;
+  --ink:#3C2A1E; --ink-2:#544F50; --ink-3:#6F6769;
   --accent:#3C2A1E; --accent-ink:#FAF9F6; --accent-soft:#EEE7DF;
   --camel:#B07A4F;
   --warn:#7A6A5E; --warn-soft:#F1EEE9; --danger:#8F3B2E; --good:#3C2A1E;
@@ -71,7 +76,9 @@ main{padding:16px;max-width:1080px;width:100%;margin:0 auto}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
 .btn.danger{color:var(--danger)}
-.btn.sm{padding:5px 10px;font-size:13px}
+.btn.sm{padding:8px 12px;font-size:13px;min-height:36px}
+.btn.primary[disabled]{opacity:.45;cursor:default}
+.btn.wide{width:100%;justify-content:center;min-height:52px;border-radius:999px;font-size:16px}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.item:focus-visible{outline:2px solid var(--camel);outline-offset:2px}
 input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;width:100%;min-width:0}
 textarea.grow{resize:none;overflow:hidden;line-height:1.35;display:block}
@@ -82,8 +89,8 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.35;display:block}
 .meals .mr input{padding:8px 10px}
 .meals .mr.total{border-top:1px solid var(--line);padding-top:8px;margin-top:2px} .meals .mr.total label{font-weight:600;color:var(--ink)} .meals .mr.total span{font-weight:600;color:var(--ink)} .meals .mr.total i{font-style:normal;font-weight:400}
 .meals .mr.flash input{border-color:var(--camel);box-shadow:0 0 0 3px rgba(176,122,79,.18)}
-.mtimes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.meals .mr label .plus{width:22px;height:22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;margin-left:4px;vertical-align:middle;padding:0}
+.mtimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} .mtimes input{min-width:0;width:100%;padding:8px 6px}
+.meals .mr label .plus{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;margin-left:4px;vertical-align:middle;padding:0}
 .mitems{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 8px;border-left:2px solid var(--line);margin-left:4px}
 .mi{display:grid;grid-template-columns:1fr auto 22px;gap:8px;align-items:center;font-size:12px;color:var(--ink-2)} .mi i{font-style:normal;color:var(--ink-3)} .mi .x,.hab .x{border:0;background:none;color:var(--ink-3);font-size:11px;padding:0 2px;cursor:pointer}
 .foodrow{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)} .foodrow .fn{flex:1;min-width:0} .foodrow i{font-style:normal}
@@ -129,8 +136,9 @@ select.warm{width:auto;font-size:12px;padding:3px 24px 3px 8px;min-height:0;heig
 .exrow .name{font-weight:600;color:var(--ink);padding-bottom:9px;overflow-wrap:anywhere}
 .exrow .name small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
 .picker{position:fixed;inset:0;background:rgba(60,42,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.picker .sheet{background:var(--surface);width:100%;max-width:640px;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
-.picker .sheet header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-direction:column}
+.picker .sheet{background:var(--surface);width:100%;max-width:640px;max-height:88vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.picker .sheet::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:10px auto 0;flex:0 0 auto}
+.picker .sheet header{padding:8px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-direction:column}
 .picker .results{overflow:auto;padding:8px}
 .picker .results button{color:var(--ink);display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:10px 8px;border-radius:var(--r-sm)}
 .picker .results button:hover{background:var(--surface-2)}
@@ -144,7 +152,7 @@ select.warm{width:auto;font-size:12px;padding:3px 24px 3px 8px;min-height:0;heig
 .chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--accent-ink);padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:var(--shadow);z-index:30;opacity:0;transition:opacity .2s}
-.toast.show{opacity:1}
+.toast.show{opacity:1} .toast.sticky{pointer-events:auto} .toast a{color:inherit;text-decoration:underline;margin-left:6px}
 .progress{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--camel);transition:width .2s}
 footer.note{padding:10px 16px;text-align:center;color:var(--ink-3);font-size:12px}
@@ -330,6 +338,75 @@ button.exrow:hover{background:var(--surface-2)}
 .res .ok{color:var(--ink)} .res .miss{color:var(--danger)} .res i{color:var(--ink-3);font-style:normal}
 @media (min-width:900px){ .week{grid-template-columns:repeat(7,1fr)} .day{min-height:120px} }
 @media (max-width:560px){ .fields{grid-template-columns:repeat(3,1fr)} }
+
+/* ===== client editorial treatment ===== */
+body.client header.top{position:static;background:transparent;border-bottom:0;padding:18px 20px 0}
+body.client main{padding:8px 20px 96px;max-width:640px}
+body.client .stack{gap:36px}
+body.client .hero{padding:8px 0 0}
+body.client h1.greet{font-size:40px;font-weight:500;letter-spacing:-.01em}
+body.client .hero .muted{margin-top:4px;font-size:15px}
+body.client .hero-card{background:var(--surface);border:0;border-radius:20px;padding:24px 22px 22px;box-shadow:0 1px 0 rgba(60,42,30,.06),0 12px 32px -20px rgba(60,42,30,.35)}
+body.client .eyebrow{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+body.client .hero-card .title{font-size:34px;font-weight:500;line-height:1.05;margin:0}
+body.client .hero-card .focus{margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.45}
+body.client .hero-card .btn.wide{margin-top:20px}
+body.client .sect{padding-top:24px;border-top:1px solid var(--line)}
+body.client .sect>.row:first-child{margin-bottom:14px}
+body.client h3{font-family:var(--display);font-size:24px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink)}
+body.client label{font-size:12px;letter-spacing:.04em;color:var(--ink-2)}
+body.client .checkin .grid4{grid-template-columns:repeat(2,1fr);gap:14px}
+body.client .checkin input,body.client .checkin textarea{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;font-size:17px}
+body.client .checkin input.filled{background:transparent;color:var(--ink)}
+body.client .checkin input:focus,body.client .checkin textarea:focus{outline:0;border-bottom-color:var(--ink)}
+body.client .meals .mh span{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink-2)}
+body.client .meals .mr label{font-size:15px;color:var(--ink)}
+body.client .meals .mr.total{border-top:1px solid var(--ink);padding-top:10px}
+body.client .checkin.complete{border-color:var(--line)}
+body.client .week{gap:0}
+body.client .day{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;min-height:0;flex-direction:row;align-items:center;gap:12px}
+body.client .day.today{box-shadow:none}
+body.client .day .dh{width:88px;flex:0 0 88px;margin:0}
+body.client .day .dh b{font-family:var(--body);color:var(--ink)}
+body.client .day.today .dh b{color:var(--camel)}
+body.client .day .chip{width:auto;flex:1;border-radius:999px;padding:8px 14px}
+body.client .chart{padding:0;border:0;background:transparent}
+body.client .tbl{min-width:0;font-size:13px}
+body.client .bkrow{padding:10px 0;border-bottom:1px solid var(--line)}
+body.client footer.note{padding:24px 16px 32px}
+body.client .btn.ghost.nav{min-width:40px;min-height:40px;justify-content:center;font-size:18px}
+body.client .checkin .btn.ghost.sm{min-height:40px;min-width:40px;justify-content:center}
+body.client .ex{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 8px;background:transparent}
+body.client .ss{border:0;border-radius:0;overflow:visible;background:transparent}
+body.client .ss .ssh{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink-2);padding:18px 0 0;background:transparent}
+body.client .ex h4{font-family:var(--display);font-size:24px;font-weight:500}
+body.client .sets .h{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink-2)}
+body.client .sets input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:10px 4px;font-size:17px}
+body.client .sets input:focus{outline:0;border-bottom-color:var(--ink)}
+body.client .tick{border-radius:999px;width:44px;height:44px}
+body.client .rating{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} body.client .rating button{width:auto;min-height:48px;border-radius:999px}
+body.client .hist .hs{border-color:transparent;background:var(--surface-2)}
+body.client .card{border-radius:16px}
+body.client .progress{height:3px}
+@media (max-width:420px){ body.client h1.greet{font-size:34px} body.client .hero-card .title{font-size:30px} }
+
+.locked input,.locked select,.locked button.tick,.locked button.notebtn{pointer-events:none;opacity:.75}
+.done-sum .big{font-size:28px;font-family:var(--display);font-weight:500;color:var(--ink)}
+
+body.client label{text-transform:none;font-size:13px;letter-spacing:0}
+body.client .checkin.complete{border-left:0;padding-left:0}
+body.client .meals .mr label{white-space:nowrap;font-size:14px}
+body.client .meals .mr label .plus{width:26px;height:26px;line-height:24px}
+body.client .tbl td:first-child,body.client .tbl th:first-child{white-space:nowrap}
+body.client .tbl th,body.client .tbl td{padding:8px 6px}
+body.client .tbl{font-size:13px}
+body.client .sets input::placeholder{color:var(--ink-3)}
+
+@media (max-width:480px){ .mtimes{grid-template-columns:1fr;gap:8px} .mtimes .field{display:flex;align-items:center;justify-content:space-between;gap:12px} .mtimes .field label{margin:0} .mtimes input{width:auto;min-width:150px;font-size:16px} }
+
+.picker .results button.exrow.pick.client,.exrow.pick.client{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:52px;padding:12px 20px;align-items:center}
+.exrow.pick.client .pn{font-size:16px}
+.exrow.pick.client .muted{text-align:right;white-space:nowrap}
 </style>
 
 </head>
@@ -370,7 +447,9 @@ const SEED = JSON.parse($('#lib').textContent);
 const CATS = Object.keys(SEED.CATS); const SUBS = SEED.CATS; const MUSCLES = SEED.MUSCLES; const EQUIP = SEED.EQUIP; const PLANES=['Sagittal','Frontal','Transverse','Multi-planar'];
 /* live library: store.exercises (id -> exercise). Helpers below replace the old static list. */
 function exList(){ return Object.values(store.exercises).filter(e=>!e.archived); }
-function exByName(name){ const n=String(name||'').trim().toLowerCase(); return exList().find(e=>e.name.toLowerCase()===n) || Object.values(store.exercises).find(e=>e.name.toLowerCase()===n); }
+let _exIdx=null, _exIdxN=-1;
+function exByName(name){ const n=String(name||'').trim().toLowerCase(); const all=store.exercises; if(!_exIdx || _exIdxN!==all){ _exIdx=new Map(); Object.values(all).forEach(e=>{ const k=e.name.toLowerCase(); if(!_exIdx.has(k) || (_exIdx.get(k).archived && !e.archived)) _exIdx.set(k,e); }); _exIdxN=all; } return _exIdx.get(n)||null; }
+function exIdxReset(){ _exIdx=null; }
 function exOf(it){ return (it.exerciseId && store.exercises[it.exerciseId]) || exByName(it.name); }
 function exName(it){ const e = it.exerciseId && store.exercises[it.exerciseId]; return e ? e.name : it.name; }
 function sameEx(a,b){ if(a.exerciseId && b.exerciseId) return a.exerciseId===b.exerciseId; const an=exName(a).toLowerCase(), bn=exName(b).toLowerCase(); if(an===bn) return true; const ea=exOf(a), eb=exOf(b); return !!(ea && eb && ea.id===eb.id); }
@@ -413,7 +492,7 @@ const auth = { ready:false, session:null, email:'', coach:null, client:null, coa
 const store = {
   sb:null, clients:{}, sessions:{}, exmeta:{}, metrics:{}, exercises:{}, bookings:{}, credits:{}, slots:{}, blocks:{}, foods:{}, ready:false, mode:'connecting', listeners:[],
   onChange(fn){ this.listeners.push(fn); },
-  emit(){ this.listeners.forEach(f=>f()); },
+  emit(){ exIdxReset(); this.listeners.forEach(f=>f()); },
   async init(){
     if (LOCAL) { auth.ready=true; auth.session={local:true}; auth.email='local@clubq'; auth.coach={email:'local@clubq',name:'Coach',role:'admin'}; this.fallback(); return; }
     this.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});
@@ -465,7 +544,7 @@ const store = {
       const col = p.table; if(!MAP[col]) return;
       if (p.eventType==='DELETE'){ const old=p.old||{}; const id = col==='metrics' ? (old.client_id+'__'+old.date) : col==='exmeta' ? old.slug : old.id; if(id) delete this[col][id]; }
       else { const v=MAP[col].fromRow(p.new); this[col][v.id]=v; }
-      this.emit();
+      if(col==='exercises') exIdxReset(); this.emit();
     }).subscribe();
   },
   async seedLibrary(){
@@ -476,7 +555,7 @@ const store = {
     for (let i=0;i<rows.length;i+=100){ const {error}=await this.sb.from('exercises').insert(rows.slice(i,i+100)); if(error){ console.error(error); toast('Library setup failed: '+error.message); const re=await this.sb.from('exercises').select('*'); const o={}; (re.data||[]).forEach(r=>{ const v=MAP.exercises.fromRow(r); o[v.id]=v; }); this.exercises=o; this.emit(); return; } }
     const o={}; rows.forEach(r=>{ const v=MAP.exercises.fromRow(r); o[v.id]=v; }); this.exercises=o; toast('Library ready: '+rows.length+' exercises'); this.emit();
   },
-  async registerSW(){ if(!('serviceWorker' in navigator) || LOCAL || location.protocol==='file:') return null; try{ const reg=await navigator.serviceWorker.register('sw.js'); const sub=await reg.pushManager.getSubscription(); state.pushOn=!!sub; return reg; }catch(e){ console.warn('sw', e); return null; } },
+  async registerSW(){ if(!('serviceWorker' in navigator) || LOCAL || location.protocol==='file:') return null; try{ const reg=await navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('message', ev=>{ if(ev.data && ev.data.type==='clubq-updated'){ const t=$('#toast'); t.innerHTML='A new version is ready. <a href="#" data-act="reload">Refresh</a>'; t.classList.add('show','sticky'); } }); const sub=await reg.pushManager.getSubscription(); state.pushOn=!!sub; return reg; }catch(e){ console.warn('sw', e); return null; } },
   async subscribePush(){
     if(!pushSupported()){ state.pushError='Notifications are not available in this browser.'; render(); return; }
     try{
@@ -546,7 +625,7 @@ const store = {
   async refreshBooking(){ if(!this.sb) return; const [bk, cr] = await Promise.all([ this.sb.from('bookings').select('*').gte('date', addDays(today(), -90)), this.sb.from('credits').select('*') ]); const ingest=(col,rows)=>{ const o={}; (rows||[]).forEach(r=>{ const v=MAP[col].fromRow(r); o[v.id]=v; }); this[col]=o; }; ingest('bookings', bk.data); ingest('credits', cr.data); this.emit(); },
   async put(col, obj){
     const copy = JSON.parse(JSON.stringify(obj)); const id = copy.id; const existed = !!this[col][id];
-    this[col][id] = Object.assign({id}, copy); this.emit();
+    this[col][id] = Object.assign({id}, copy); if(col==='exercises') exIdxReset(); this.emit();
     if (this.sb) {
       const row = MAP[col].toRow(copy);
       let q;
@@ -559,7 +638,7 @@ const store = {
     } else this.persistLocal();
   },
   async remove(col, id){
-    const obj=this[col][id]; delete this[col][id]; this.emit();
+    const obj=this[col][id]; delete this[col][id]; if(col==='exercises') exIdxReset(); this.emit();
     if (this.sb) {
       let q; if (col==='metrics' && obj) q=this.sb.from(col).delete().match({client_id:obj.clientId, date:obj.date}); else if (col==='exmeta') q=this.sb.from(col).delete().eq('slug',id); else q=this.sb.from(col).delete().eq('id',id);
       const { error } = await q; if (error){ console.error(error); toast('Delete failed: '+error.message); }
@@ -596,7 +675,7 @@ const state = { mode:'coach', page:'clients', clientId:null, sessionId:null, dra
 try { const m = localStorage.getItem('clubq-mode'); if (m) state.mode = m; state.clientSelf = localStorage.getItem('clubq-self'); } catch(e){}
 if (state.mode==='client') state.page = state.clientSelf ? 'today' : 'pick';
 
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+function toast(msg){ const t=$('#toast'); if(t.classList.contains('sticky')) return; t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
 function go(p, extra){ Object.assign(state, {page:p}, extra||{}); render(); window.scrollTo(0,0); }
 function clientSessions(cid){ return Object.values(store.sessions).filter(s=>s.clientId===cid).sort((a,b)=> (b.date||'').localeCompare(a.date||'') ); }
 function topSet(item){ const d=(item.done||[]).filter(x=>x && x.ok && (x.load||x.reps)); if(!d.length) return null; const t=d.reduce((b,x)=> (x.load>b.load || (x.load===b.load && +x.reps>+b.reps)) ? x : b, d[0]); return Object.assign({unit:unitOf(item), lu:luOf(item)}, t); }
@@ -614,7 +693,7 @@ function fmtSet(s){ const r = s.reps!=null && s.reps!=='' ? s.reps : null; const
 function exHistory(cid, name, excludeId){
   const rows=[]; const probe = typeof name==='object' ? name : {name}; clientSessions(cid).filter(s=>s.status==='done' && s.id!==excludeId).forEach(s=>(s.items||[]).forEach(it=>{ if(sameEx(it, probe)){ if(isCardio(it)){ const d=(it.done||[])[0]; if(d&&d.ok) rows.push({date:s.date, summary:cardioLog(d, it.cardio), cardio:true}); return; } const ts=topSet(it); if(ts) rows.push({date:s.date, set:ts, sets:(it.done||[]).filter(x=>x&&x.ok).map(x=>Object.assign({unit:unitOf(it), lu:luOf(it)},x))}); } }));
   rows.sort((a,b)=>b.date.localeCompare(a.date));
-  const last=rows[0]; const best=rows.filter(r=>!r.cardio).reduce((b,x)=> !b || e1rm(x.set)>e1rm(b.set) ? x : b, null);
+  const last=rows[0]; let best=null; rows.filter(r=>!r.cardio).forEach(r=>(r.sets||[r.set]).forEach(st=>{ if(!best || e1rm(st)>e1rm(best.set)) best={date:r.date, set:st}; }));
   return {last,best,rows};
 }
 const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -658,7 +737,8 @@ const MEALS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['s
 const MEAL_DEFAULT_TIMES={breakfast:'08:00', lunch:'13:00', dinner:'19:00'};
 function mealPrefs(c){ const m=(c&&c.targets||{}).meals||{}; return {times:Object.assign({},MEAL_DEFAULT_TIMES,m.times||{}), remind:m.remind!==false}; }
 function mealSum(m, f){ const ms=m.meals||{}; let any=false, t=0; MEALS.forEach(([k])=>{ const v=ms[k]&&ms[k][f]; if(v!=null&&v!==''){ any=true; t+= +v||0; } }); return any?t:null; }
-function recomputeMeals(m){ if(!m.meals || !Object.keys(m.meals).length) return; const c=mealSum(m,'cal'), p=mealSum(m,'pro'); if(c!=null) m.calories=c; if(p!=null) m.protein=p; }
+function recomputeMeals(m){ if(!m.meals || !Object.keys(m.meals).length) return; m.calories=mealSum(m,'cal'); m.protein=mealSum(m,'pro'); }
+const r1 = v => Math.round(v*10)/10;
 const VAPID_PUBLIC='BM32t5guIIGB-Ig25_LuzDSiKT7Y5kXQdRsN3-5bsOqEfth2mNcaMh6Fc7Y_OwO-JF96fpfLi-RiEtfswuQgmUI';
 function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
 function isIOS(){ return /iP(hone|ad|od)/.test(navigator.userAgent); }
@@ -672,10 +752,12 @@ function metricClass(c, k, v){ if(k==='weight') return ''; const t=targetOf(c,k)
 function targetOf(c, k){ const tg=(c&&c.targets)||{}; if(k.startsWith('x_')){ const d=customMetrics(c).find(x=>'x_'+x.id===k); return d&&d.target!=null&&d.target!==''?+d.target:null; } return tg[k]??null; }
 function clientCharts(c){ const ch=(c&&c.targets||{}).charts; const keys=metricDefs(c).map(d=>d[0]); const sel=Array.isArray(ch)&&ch.length ? ch : ['weight']; return keys.filter(k=>sel.includes(k)); }
 function injuryNotes(c){ return ((c&&c.targets||{}).injuries)||[]; }
+function firstName(n){ return String(n||'').replace(/^Example:\s*/,'').trim().split(' ')[0]; }
+function greeting(){ const h=new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':'Good evening'; }
 function saveTargets(c, patch){ c.targets=Object.assign({},c.targets||{},patch); store.put('clients',c); }
 /* ---------- booking ---------- */
 const weekdayOf = d => { const x=(new Date(d+'T12:00:00').getDay()+6)%7; return x+1; }; /* 1=Mon .. 7=Sun */
-const hoursUntil = (date,time) => (new Date(date+'T'+time+':00') - Date.now())/36e5;
+const hoursUntil = (date,time) => { const n=new Date(); const target=new Date(date+'T'+time+':00'); const tzDiff=(n.getTimezoneOffset()-target.getTimezoneOffset())*6e4; return (target - n + tzDiff)/36e5; };
 function coachName(email){ const c=(auth.coaches||[]).find(x=>x.email===email); return c ? c.name : (email===auth.email && auth.coach ? auth.coach.name : (email||'').split('@')[0]); }
 function bookingPrefs(c){ const b=(c&&c.targets||{}).booking||{}; return {coaches: Array.isArray(b.coaches)?b.coaches:'any', cancelHours: b.cancelHours==null?24:+b.cancelHours}; }
 function cancelHours(c){ return bookingPrefs(c).cancelHours; }
@@ -698,7 +780,7 @@ function metricsFor(cid){ return Object.values(store.metrics).filter(m=>m.client
 function mdoc(cid,date){ return store.metrics[mid(cid,date)] || {id:mid(cid,date), clientId:cid, date, habits:{}}; }
 function avg(a){ const v=a.filter(x=>x!=null && x!==''); return v.length? v.reduce((n,x)=>n+ +x,0)/v.length : null; }
 function fmtNum(v,dec){ if(v==null) return '–'; return (+v).toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
-function weekAgg(cid, ws){ const days=Array.from({length:7},(_,i)=>addDays(ws,i)); const rows=days.map(d=>store.metrics[mid(cid,d)]).filter(Boolean); const defs=metricDefs(store.clients[cid]); const logged=rows.filter(r=>defs.some(([k])=>r[k]!=null&&r[k]!=='')).length; const out={ws, logged}; defs.forEach(([k])=>out[k]=avg(rows.map(r=>r[k]))); return out; }
+function weekAgg(cid, ws){ const days=Array.from({length:7},(_,i)=>addDays(ws,i)); const t=today(); const all=days.map(d=>store.metrics[mid(cid,d)]).filter(Boolean); const defs=metricDefs(store.clients[cid]); const logged=all.filter(r=>defs.some(([k])=>r[k]!=null&&r[k]!=='')).length; const rows=all.filter(r=>!(r.date===t && !checkinComplete(r, store.clients[cid]))); const out={ws, logged}; defs.forEach(([k])=>out[k]=avg(rows.map(r=>r[k]))); return out; }
 function habitWeek(c, hid, endDate){ let n=0; for(let i=0;i<7;i++){ const m=store.metrics[mid(c.id,addDays(endDate,-i))]; if(m && m.habits && m.habits[hid]) n++; } return n; }
 /* single-series line chart: espresso line, camel endpoint + dashed target, recessive grid */
 function lineChart(pts, o){ o=o||{}; const W=320,H=132,pl=40,pr=12,pt=22,pb=22;
@@ -736,6 +818,7 @@ function compliance(cid){
 
 /* ---------------- render ---------------- */
 function render(){
+  document.body.classList.toggle('client', state.mode==='client' && !!auth.session);
   document.querySelectorAll('[data-act="mode"]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===state.mode)));
   $('#modeLabel').textContent = state.mode==='coach' ? 'Coach' : 'Client';
   const sy=$('#sync'); sy.className='sync '+(store.mode==='shared'?'on':store.mode==='local'?'local':'');
@@ -751,7 +834,7 @@ function render(){
   if (auth.error && !signedIn) { m.innerHTML = `<div class="stack" style="max-width:480px;margin:40px auto"><h1>Not set up yet</h1><p style="color:var(--ink-2)">${esc(auth.error)}</p><button class="btn" data-act="signout">Use a different email</button></div>`; return; }
   if (!store.ready) { m.innerHTML = '<div class="empty">Loading…</div>'; return; }
   m.innerHTML = pwNudge() + (state.mode==='coach' ? coachView() : clientView()) + (state.picker ? pickerView() : '') + (state.chartModal ? chartModalView() : '') + (state.exEdit ? exEditor() : '') + (state.video ? videoModal() : '') + accountModal() + pwModal() + bookSheet() + foodSheet();
-  m.querySelectorAll('textarea.grow').forEach(autosize);
+  { const ts=[...m.querySelectorAll('textarea.grow')]; if(ts.length){ ts.forEach(t=>t.style.height='auto'); const hs=ts.map(t=>t.scrollHeight+2); ts.forEach((t,i)=>t.style.height=hs[i]+'px'); } }
   if (state.focusMeal && store.ready){ const row=m.querySelector(`.mr[data-meal="${state.focusMeal}"]`); if(row){ state.focusMeal=null; row.classList.add('flash'); setTimeout(()=>{ row.scrollIntoView({block:'center'}); const i=row.querySelector('input'); if(i) i.focus(); },50); setTimeout(()=>row.classList.remove('flash'),2500); } }
 }
 (()=>{ const q=new URLSearchParams(location.search).get('meal'); if(q && MEALS.some(([k])=>k===q)){ state.focusMeal=q; state.page='today'; } })();
@@ -780,10 +863,10 @@ function loginView(){
 function hasPassword(){ const u=auth.session && auth.session.user; return !!(u && u.user_metadata && u.user_metadata.has_password); }
 function pwNudge(){ let dismissed=false; try{ dismissed=localStorage.getItem('clubq-pwnudge')==='1'; }catch(e){} if(LOCAL || !auth.session || hasPassword() || dismissed) return ''; return `<div class="card row between" style="border-color:var(--camel);margin-bottom:12px"><div><b style="color:var(--ink)">Set a password</b><div class="muted small">Next time you can sign in without waiting for an email.</div></div><span class="row"><button class="btn ghost sm" data-act="pwDismiss">Not now</button><button class="btn sm primary" data-act="pwOpen">Set a password</button></span></div>`; }
 function bookSheet(){ if(!state.book) return ''; const me=store.clients[state.clientSelf]; if(!me) return ''; const coaches=clientCoaches(me); const coach=state.book.coach||coaches[0]; const t=today(); const days=Array.from({length:21},(_,i)=>addDays(t,i)); const bal=creditBalance(me.id);
-  return `<div class="picker" data-act="bookClose"><div class="sheet"><header><div class="row between"><h2>Book a session</h2><button class="btn ghost sm" data-act="bookClose">Close</button></div>
-    <div class="row between" style="margin-top:6px"><span class="muted small">${bal} credit${bal===1?'':'s'} left · 1 per session</span>${coaches.length>1?`<span class="row" style="gap:4px">${coaches.map(e=>`<button class="hab" data-act="bookPickCoach" data-v="${esc(e)}" aria-pressed="${e===coach}">${esc(coachName(e))}</button>`).join('')}</span>`:`<span class="small">with ${esc(coachName(coach))}</span>`}</div></header>
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="bookClose"><div class="sheet"><header><div class="row between"><h2>Book a session</h2><button class="btn ghost sm" data-act="bookClose">Close</button></div>
+    <div class="row between" style="margin-top:6px"><span class="muted small">${bal} session${bal===1?'':'s'} left in your pack</span>${coaches.length>1?`<span class="row" style="gap:4px">${coaches.map(e=>`<button class="hab" data-act="bookPickCoach" data-v="${esc(e)}" aria-pressed="${e===coach}">${esc(coachName(e))}</button>`).join('')}</span>`:`<span class="small">with ${esc(coachName(coach))}</span>`}</div></header>
     <div class="results plain" style="padding:12px 16px">${days.map(d=>{ const av=availableSlots(coach,d); if(!av.length) return ''; return `<div class="bkday"><div class="bkd"><b>${DAYS[weekdayOf(d)-1]}</b> ${fmtShort(d)}${d===t?' · today':''}</div><div class="row" style="gap:6px">${av.map(x=>{ const sel=state.book.date===d && state.book.time===x.time; return `<button class="hab ${sel?'sel':''}" data-act="bookPick" data-date="${d}" data-time="${x.time}" aria-pressed="${sel}">${fmtTime12(x.time)}</button>`; }).join('')}</div></div>`; }).join('')||'<div class="empty">No free times in the next three weeks. Message your coach.</div>'}</div>
-    ${state.book.date?`<div class="bkconfirm row between"><span><b>${fmtDate(state.book.date)} · ${fmtTime12(state.book.time)}</b><div class="muted small">with ${esc(coachName(coach))} · uses 1 credit</div></span><button class="btn primary" data-act="bookConfirm">Confirm</button></div>`:''}
+    ${state.book.date?`<div class="bkconfirm row between"><span><b>${fmtDate(state.book.date)} · ${fmtTime12(state.book.time)}</b><div class="muted small">with ${esc(coachName(coach))}</div></span><button class="btn primary" data-act="bookConfirm">Confirm</button></div>`:''}
   </div></div>`; }
 function foodSheet(){ const f=state.food; if(!f) return ''; const me=store.clients[state.clientSelf]; const label=(MEALS.find(([k])=>k===f.meal)||[])[1]||'Meal';
   const pick=f.pick; const q=(f.q||'').trim().toLowerCase();
@@ -796,7 +879,7 @@ function foodSheet(){ const f=state.food; if(!f) return ''; const me=store.clien
       <div class="row between"><button class="btn ghost sm" data-act="foodBack">Back</button><button class="btn primary" data-act="foodAdd">Add to ${label}</button></div></div>`; }
   else {
     body=`<div class="stack" style="padding:12px 16px">
-      <div class="row" style="gap:6px"><button class="btn sm" data-act="foodScan">Scan barcode</button><label class="btn sm" style="cursor:pointer">Photo of label<input type="file" accept="image/*" capture="environment" data-f="foodPhoto" hidden></label><button class="btn sm" data-act="foodDescribe" aria-pressed="${!!f.describe}">Describe it</button></div>
+      <div class="row" style="gap:6px"><button class="btn sm" data-act="foodScan">Scan barcode</button><label class="btn sm" style="cursor:pointer;margin:0;display:inline-flex;align-items:center">Photo of label<input type="file" accept="image/*" capture="environment" data-f="foodPhoto" hidden></label><button class="btn sm" data-act="foodDescribe" aria-pressed="${!!f.describe}">Describe it</button></div>
       ${f.scan?`<div class="scanbox"><video id="scanVideo" playsinline muted autoplay></video><div class="row between" style="margin-top:6px"><span class="muted small">Point at the barcode</span><span class="row" style="gap:6px"><input type="text" inputmode="numeric" data-f="foodBarcode" placeholder="or type the number" style="width:150px"><button class="btn ghost sm" data-act="foodBarcodeGo">Look up</button><button class="btn ghost sm" data-act="foodScanStop">Stop</button></span></div></div>`:''}
       ${f.describe?`<div class="field"><label>What did you have?</label><textarea class="grow" rows="2" data-f="foodDesc" placeholder="e.g. chicken, rice and broccoli from Leon, medium">${esc(f.desc||'')}</textarea><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm primary" data-act="foodDescGo">Estimate</button></div></div>`:''}
       ${f.busy?`<div class="muted small">${esc(f.busy)}</div>`:''}${f.error?`<div class="small" style="color:var(--danger)">${esc(f.error)}</div>`:''}
@@ -806,8 +889,8 @@ function foodSheet(){ const f=state.food; if(!f) return ''; const me=store.clien
       <div class="row between"><span class="muted small">Not there?</span><button class="btn ghost sm" data-act="foodCustom">Add your own</button></div>
       ${f.custom?`<div class="card stack" style="gap:8px"><div class="field"><label>Name</label><input data-f="cfName" value="${esc(f.custom.name||'')}" placeholder="e.g. Mum's lasagne"></div><div class="row" style="gap:8px"><div class="field"><label>kcal</label><input type="text" inputmode="numeric" data-f="cfKcal" value="${esc(f.custom.kcal||'')}" style="width:80px"></div><div class="field"><label>Protein g</label><input type="text" inputmode="numeric" data-f="cfPro" value="${esc(f.custom.pro||'')}" style="width:80px"></div><div class="field"><label>Per</label><input data-f="cfServing" value="${esc(f.custom.serving||'')}" placeholder="serving / portion" style="width:120px"></div></div><div class="row" style="justify-content:flex-end"><button class="btn sm primary" data-act="foodCustomSave">Save and add</button></div></div>`:''}
     </div>`; }
-  return `<div class="picker" data-act="foodClose"><div class="sheet"><header><div class="row between"><h2>Add to ${label}</h2><button class="btn ghost sm" data-act="foodClose">Close</button></div>${pick?'':`<input id="foodQ" data-f="foodQ" value="${esc(f.q||'')}" placeholder="Search foods, e.g. Greek yoghurt, M&S chicken" autocomplete="off" style="margin-top:8px">`}</header><div class="results plain">${body}</div></div></div>`; }
-function accountModal(){ if(!state.account) return ''; return `<div class="picker" data-act="accountClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>Account</h2><button class="btn ghost sm" data-act="accountClose">Close</button></div></header>
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="foodClose"><div class="sheet"><header><div class="row between"><h2>Add to ${label}</h2><button class="btn ghost sm" data-act="foodClose">Close</button></div>${pick?'':`<input id="foodQ" data-f="foodQ" value="${esc(f.q||'')}" placeholder="Search foods or brands" autocomplete="off" style="margin-top:8px">`}</header><div class="results plain">${body}</div></div></div>`; }
+function accountModal(){ if(!state.account) return ''; return `<div class="picker" role="dialog" aria-modal="true" data-act="accountClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>Account</h2><button class="btn ghost sm" data-act="accountClose">Close</button></div></header>
   <div class="stack" style="padding:16px">
     <div><label>Signed in as</label><div style="color:var(--ink)">${esc(auth.email)}</div></div>
     <div><label>Password</label><div class="muted small" style="margin-bottom:6px">${hasPassword()?'You sign in with a password on this account.':'No password set yet. You are signing in with emailed codes.'}</div><button class="btn sm" data-act="pwOpen">${hasPassword()?'Change password':'Set a password'}</button></div>
@@ -817,7 +900,7 @@ function accountModal(){ if(!state.account) return ''; return `<div class="picke
       <div style="margin-top:8px">${!sup ? '<div class="muted small">This browser cannot show notifications.</div>' : need ? '<div class="muted small">To get notifications on iPhone, add ClubQ to your home screen first (share button, then Add to Home Screen) and turn them on from there.</div>' : state.pushOn ? `<div class="row between"><span class="small">Notifications on this phone: <b>on</b></span><button class="btn ghost sm" data-act="pushOff">Turn off</button></div>` : `<button class="btn sm primary" data-act="pushOn">Turn on notifications on this phone</button>${state.pushError?`<div class="small" style="color:var(--danger);margin-top:6px">${esc(state.pushError)}</div>`:''}`}</div></div>`; })() : ''}
     <div><label>Signing out</label><div class="muted small" style="margin-bottom:6px">You will need your password or an emailed code to get back in.</div><button class="btn ghost sm" data-act="signout">Sign out</button></div>
   </div></div></div>`; }
-function pwModal(){ if(!state.pw) return ''; return `<div class="picker" data-act="pwClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>${hasPassword()?'Change password':'Set a password'}</h2><button class="btn ghost sm" data-act="pwClose">Close</button></div></header>
+function pwModal(){ if(!state.pw) return ''; return `<div class="picker" role="dialog" aria-modal="true" data-act="pwClose"><div class="sheet" style="max-width:420px"><header><div class="row between"><h2>${hasPassword()?'Change password':'Set a password'}</h2><button class="btn ghost sm" data-act="pwClose">Close</button></div></header>
   <div class="stack" style="padding:16px">
     <div class="field"><label>New password</label><input id="pw1" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
     <div class="field"><label>Repeat it</label><input id="pw2" type="password" autocomplete="new-password"></div>
@@ -948,13 +1031,13 @@ function embedUrl(u){ u=String(u||'').trim(); let m;
   if (/\.(mp4|mov|webm)(\?|$)/i.test(u)) return u;
   return null; }
 function videoModal(){ const v=state.video; if(!v) return ''; const src=embedUrl(v.url); const direct=/\.(mp4|mov|webm)(\?|$)/i.test(v.url);
-  return `<div class="picker" data-act="closeVideo"><div class="sheet" style="max-width:820px"><header><div class="row between"><h2>${esc(v.title||'Video')}</h2><button class="btn ghost sm" data-act="closeVideo">Close</button></div></header>
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="closeVideo"><div class="sheet" style="max-width:820px"><header><div class="row between"><h2>${esc(v.title||'Video')}</h2><button class="btn ghost sm" data-act="closeVideo">Close</button></div></header>
     <div class="vidwrap">${src ? (direct ? `<video src="${esc(src)}" controls autoplay playsinline></video>` : `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`) : `<div class="empty">This link can't be shown inside the app. <a href="${esc(v.url)}" target="_blank" rel="noopener">Open it</a>.</div>`}</div></div></div>`; }
 function chartModalView(){
   const c=store.clients[state.clientId]; if(!c) return '';
   const k=state.chartModal; const def=metricDefs(c).find(x=>x[0]===k); if(!def) return ''; const [key,l,u,dec]=def; const t=today(); const ms=metricsFor(c.id).filter(m=>m.date>=addDays(t,-55)); const tg=c.targets||{};
   const weeks=Array.from({length:8},(_,i)=>weekAgg(c.id, addDays(weekStart(t),-7*i)));
-  return `<div class="picker" data-act="closeModal"><div class="sheet" style="max-width:720px">
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="closeModal"><div class="sheet" style="max-width:720px">
     <header><div class="row between"><h2>${l} · 8 weeks</h2><button class="btn ghost sm" data-act="closeModal">Close</button></div><div class="muted small">Tap anywhere on the line to read a day.${targetOf(c,key)!=null?` Target ${fmtNum(targetOf(c,key),dec)}${u?' '+esc(u):''}.`:''}</div></header>
     <div class="results" style="padding:14px 16px"><div class="chart">${lineChart(ms.map(m=>({date:m.date,v:m[key]})),{id:'c8_'+key,target:targetOf(c,key),unit:u,dec,label:l,from:addDays(t,-55),to:t})}</div>
       <table class="tbl" style="min-width:0;margin-top:12px"><thead><tr><th>Week of</th><th>Logged</th><th>Avg ${l.toLowerCase()}</th></tr></thead><tbody>${weeks.map(w=>`<tr><td>${fmtShort(w.ws)}</td><td class="num">${w.logged}/7</td><td class="num">${fmtNum(w[key],dec)}</td></tr>`).join('')}</tbody></table>
@@ -1064,7 +1147,7 @@ function profileTab(c){
             return `<div><label>Can book with</label><div class="row" style="gap:8px"><button class="hab" data-act="bookCoachAny" aria-pressed="${p.coaches==='any'}">${p.coaches==='any'?'✓ ':''}Any coach</button>${coaches.map(co=>{ const on=p.coaches!=='any' && p.coaches.includes(co.email); return `<button class="hab" data-act="bookCoach" data-v="${esc(co.email)}" aria-pressed="${on}">${on?'✓ ':''}${esc(co.name)}</button>`; }).join('')}</div></div>
             <div class="row" style="gap:12px;align-items:flex-end"><div class="field"><label>Free cancellation up to</label><span class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" inputmode="numeric" data-f="cancelHours" value="${p.cancelHours}" style="width:64px"><span class="small muted">hours before</span></span></div></div>
             <div class="row between" style="align-items:flex-end"><div><label>Credits</label><div style="font-size:28px;font-weight:600;color:var(--ink)" class="num">${bal}</div><div class="muted small">sessions remaining</div></div><span class="row" style="flex-wrap:nowrap;gap:6px;align-items:flex-end"><div class="field"><label>Add</label><input type="text" inputmode="numeric" data-f="credAmt" value="${esc(state.credAmt||'')}" placeholder="e.g. 8" style="width:64px"></div><div class="field"><label>Note</label><input data-f="credNote" value="${esc(state.credNote||'')}" placeholder="Pack of 8, paid 3 Jan" style="width:180px"></div><button class="btn sm primary" data-act="credAdd">Add</button></span></div>
-            ${led.length?`<div class="stack" style="gap:4px"><label>Recent</label>${led.map(x=>`<div class="row between small"><span><span class="muted num">${fmtShort((x.createdAt||'').slice(0,10))}</span> ${x.reason==='booking'?'Booked':x.reason==='refund'?'Refunded':x.reason==='pack'?'Pack':x.reason}${x.note?` · ${esc(x.note)}`:''}${x.bookingId&&store.bookings[x.bookingId]?` · ${fmtShort(store.bookings[x.bookingId].date)} ${fmtTime12(store.bookings[x.bookingId].time)}`:''}</span><b class="num ${x.amount>0?'tg-on':''}">${x.amount>0?'+':''}${x.amount}</b></div>`).join('')}</div>`:''}`; })()}
+            ${led.length?`<div class="stack" style="gap:4px"><label>Recent</label>${led.map(x=>`<div class="row between small"><span><span class="muted num">${fmtShort(iso(new Date(x.createdAt||Date.now())))}</span> ${x.reason==='booking'?'Booked':x.reason==='refund'?'Refunded':x.reason==='pack'?'Pack':x.reason}${x.note?` · ${esc(x.note)}`:''}${x.bookingId&&store.bookings[x.bookingId]?` · ${fmtShort(store.bookings[x.bookingId].date)} ${fmtTime12(store.bookings[x.bookingId].time)}`:''}</span><b class="num ${x.amount>0?'tg-on':''}">${x.amount>0?'+':''}${x.amount}</b></div>`).join('')}</div>`:''}`; })()}
         </div>
         <h3>Meal times and reminders</h3>
         <div class="card stack">
@@ -1186,6 +1269,7 @@ function groupedHTML(list, opts){ // opts: {act, cat (filter), edit}
 }
 function exRow(e, opts, bl){
   const info=`<span class="muted small num">S${e.skill}${(e.equipment||[]).filter(x=>x!=='None').length?' · '+esc((e.equipment||[]).filter(x=>x!=='None').join(', ')):''}${e.at_clubq===false?' · <i class="na">not at ClubQ</i>':''}</span>`;
+  if (opts.act && state.mode==='client') return `<button class="exrow pick client" data-act="${opts.act}" data-id="${e.id}" data-name="${esc(e.name)}"><span class="pn">${esc(e.name)}</span><span class="muted small">${esc(((e.equipment||[]).filter(x=>x!=='None')[0]) || (e.muscles||[])[0] || '')}</span></button>`;
   if (opts.act) return `<button class="exrow pick" data-act="${opts.act}" data-id="${e.id}" data-name="${esc(e.name)}"><span class="pn">${esc(e.name)}${e.videoUrl?' <span class="muted small">▶</span>':''}</span><span class="ps num">${e.skill}</span><span class="pm small">${(e.muscles||[]).map((m,i)=>i?esc(m):'<b>'+esc(m)+'</b>').join(', ')}</span><span class="pe small muted">${esc((e.equipment||[]).filter(x=>x!=='None').join(', '))}</span></button>`;
   if (opts.edit) return `<div class="exrow edit" data-dragex="${e.id}" data-from-cat="${esc(bl.cat)}" data-from-sub="${esc(bl.sub||'')}"><span class="grip" title="Drag to another subcategory">⋮⋮</span>
       <input class="exi name" data-f="exi" data-k="name" data-id="${e.id}" value="${esc(e.name)}" aria-label="Name">
@@ -1201,21 +1285,22 @@ function pickerResults(){
   const all=exList();
   if (pk.target==='swap' && !q && !cat){ const cur=pk.swapId ? store.exercises[pk.swapId] : exByName(pk.swapName); const p=cur?primaryCat(cur):null; const rows = cur ? all.filter(e=>e.id!==cur.id && (e.cats||[]).some(c=>c.cat===p.cat && c.sub===p.sub)).sort((a,b)=>Math.abs(a.skill-cur.skill)-Math.abs(b.skill-cur.skill)).slice(0,40) : []; return rows.map(e=>exRow(e,{act:'pick'})).join('') || '<div class="empty">No direct alternatives listed. Search above.</div>'; }
   const f=pk.f||{}; const rows = all.filter(e => (!cat || (e.cats||[]).some(c=>c.cat===cat)) && exMatches(e,q) && (!f.skill || e.skill===+f.skill) && (!f.muscle || (e.muscles||[])[0]===f.muscle) && (!f.equip || (e.equipment||[]).includes(f.equip)) && (!f.plane || e.plane===f.plane) && (!f.avail || (f.avail==='yes' ? e.at_clubq!==false : e.at_clubq===false)));
-  return groupedHTML(rows, {act:'pick', cat}) + (q && !all.some(e=>e.name.toLowerCase()===q) ? `<button class="exrow" data-act="pick" data-name="${esc(state.picker.q)}"><span>${pk.target==='swap'?'Swap to':'Add'} “${esc(state.picker.q)}”</span><span class="muted small">Not in library</span></button>` : '');
+  return (state.mode==='client' ? (rows.length ? rows.slice().sort((a,b)=>a.name.localeCompare(b.name)).slice(0,80).map(e=>exRow(e,{act:'pick'})).join('') : (q?'':'<div class="empty">Type to search</div>')) : groupedHTML(rows, {act:'pick', cat})) + (q && !all.some(e=>e.name.toLowerCase()===q) ? `<button class="exrow" data-act="pick" data-name="${esc(state.picker.q)}"><span>${pk.target==='swap'?'Swap to':'Add'} “${esc(state.picker.q)}”</span><span class="muted small">Not in library</span></button>` : '');
 }
 function pickerView(){
   const cat=state.picker.cat||''; const pk=state.picker; let title='Add exercise', hint='';
   if (pk.target==='kpi'){ title='Add a KPI exercise'; hint='Pick a lift you want to track for this client.'; }
-  if (pk.target==='swap'){ title='Swap '+pk.swapName; const cur=pk.swapId ? store.exercises[pk.swapId] : exByName(pk.swapName); hint = cur ? `Same pattern (${primaryCat(cur).sub||primaryCat(cur).cat}), closest difficulty first. Search for anything else.` : 'Search the library for a replacement.'; }
-  return `<div class="picker" data-act="closePicker">
+  if (pk.target==='swap'){ title='Swap '+pk.swapName; const cur=pk.swapId ? store.exercises[pk.swapId] : exByName(pk.swapName); hint = cur ? (state.mode!=='client' ? `Same pattern (${primaryCat(cur).sub||primaryCat(cur).cat}), closest difficulty first. Search for anything else.` : 'Closest alternatives first. Or search for what you did instead.') : 'Search for a replacement.'; }
+  if (state.mode==='client' && pk.target!=='swap'){ title='Add an exercise'; hint='Search for what you did and tap it to add it to today.'; }
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="closePicker">
     <div class="sheet">
       <header>
         <div class="row between"><h2>${esc(title)}</h2><button class="btn ghost sm" data-act="closePicker">Close</button></div>
         ${hint?`<div class="muted small">${esc(hint)}</div>`:''}
-        <input id="pickQ" data-f="pickQ" value="${esc(state.picker.q||'')}" placeholder="Search the ClubQ library" autofocus>
-        <div class="chips"><button data-act="pickCat" data-v="" aria-pressed="${!cat}">All</button>${CATS.map(c=>`<button data-act="pickCat" data-v="${c}" aria-pressed="${cat===c}">${c}</button>`).join('')}</div>
-        ${auth.coach ? (()=>{ const f=pk.f||{}; const sel=(name,opts,val,label)=>`<select class="lf" data-f="pickf" data-k="${name}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o)}" ${String(val||'')===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`; return `<div class="filters">${sel('skill',[1,2,3,4,5],f.skill,'Skill')}${sel('muscle',MUSCLES,f.muscle,'Primary muscle')}${sel('equip',EQUIP.filter(x=>x!=='None'),f.equip,'Equipment')}${sel('plane',PLANES,f.plane,'Plane')}<select class="lf" data-f="pickf" data-k="avail"><option value="">Anywhere</option><option value="yes" ${f.avail==='yes'?'selected':''}>At ClubQ</option><option value="no" ${f.avail==='no'?'selected':''}>Not at ClubQ</option></select>${(f.skill||f.muscle||f.equip||f.plane||f.avail)?`<button class="btn ghost sm" data-act="pickClear">Clear</button>`:''}</div>`; })() : ''}
-        <div class="exrow pickhead"><span class="pn">Exercise</span><span class="ps">Skill</span><span class="pm">Muscles worked</span><span class="pe">Equipment</span></div>
+        <input id="pickQ" data-f="pickQ" value="${esc(state.picker.q||'')}" placeholder="${state.mode!=='client'?'Search the ClubQ library':'Search exercises'}" autofocus>
+        ${state.mode!=='client'?`<div class="chips"><button data-act="pickCat" data-v="" aria-pressed="${!cat}">All</button>${CATS.map(c=>`<button data-act="pickCat" data-v="${c}" aria-pressed="${cat===c}">${c}</button>`).join('')}</div>`:''}
+        ${state.mode!=='client' ? (()=>{ const f=pk.f||{}; const sel=(name,opts,val,label)=>`<select class="lf" data-f="pickf" data-k="${name}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o)}" ${String(val||'')===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select>`; return `<div class="filters">${sel('skill',[1,2,3,4,5],f.skill,'Skill')}${sel('muscle',MUSCLES,f.muscle,'Primary muscle')}${sel('equip',EQUIP.filter(x=>x!=='None'),f.equip,'Equipment')}${sel('plane',PLANES,f.plane,'Plane')}<select class="lf" data-f="pickf" data-k="avail"><option value="">Anywhere</option><option value="yes" ${f.avail==='yes'?'selected':''}>At ClubQ</option><option value="no" ${f.avail==='no'?'selected':''}>Not at ClubQ</option></select>${(f.skill||f.muscle||f.equip||f.plane||f.avail)?`<button class="btn ghost sm" data-act="pickClear">Clear</button>`:''}</div>`; })() : ''}
+        ${state.mode!=='client'?`<div class="exrow pickhead"><span class="pn">Exercise</span><span class="ps">Skill</span><span class="pm">Muscles worked</span><span class="pe">Equipment</span></div>`:''}
       </header>
       <div class="results" id="pickResults">${pickerResults()}</div>
     </div></div>`;
@@ -1243,7 +1328,7 @@ function ddSummary(arr){ arr=(arr||[]).filter(Boolean); if(!arr.length) return '
 function exEditor(){
   const e=state.exEdit; if(!e) return '';
   const chip=(k,v,on)=>`<button class="hab sm" data-act="exToggle" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
-  return `<div class="picker" data-act="closeExEdit"><div class="sheet" style="max-width:720px">
+  return `<div class="picker" role="dialog" aria-modal="true" data-act="closeExEdit"><div class="sheet" style="max-width:720px">
     <header><div class="row between"><h2>${e.id?'Edit exercise':(e.variantOf?'New variation':'New exercise')}</h2><button class="btn ghost sm" data-act="closeExEdit">Close</button></div></header>
     <div class="results" style="padding:14px 16px"><div class="stack">
       <div class="grid2"><div class="field"><label>Name</label><input data-f="ex" data-k="name" value="${esc(e.name||'')}"></div><div class="field"><label>Skill</label><select data-f="ex" data-k="skill">${[1,2,3,4,5].map(v=>`<option value="${v}" ${+e.skill===v?'selected':''}>${v}</option>`).join('')}</select></div></div>
@@ -1273,36 +1358,36 @@ function clientView(){
   const cd = state.checkDate||t; const m = mdoc(me.id, cd); const tg=me.targets||{}; const habits=me.habits||[];
   const wk = weekAgg(me.id, weekStart(t)); const ms=metricsFor(me.id).filter(x=>x.date>=addDays(t,-55));
   return `<div class="stack">
-    <div class="row between"><div><h1>Hi ${esc(me.name.replace(/^Example:\s*/,''))}</h1><div class="muted small">${fmtDate(t)}</div></div>${auth.coach?`<button class="btn ghost sm" data-act="switchSelf">Switch client</button>`:''}</div>
-    ${next ? `<button class="card" style="text-align:left;cursor:pointer" data-act="openSession" data-id="${next.id}">
-      <div class="row between"><span class="pill planned">${next.date===t?'Today':next.date<t?'Waiting':fmtDate(next.date)}</span><span class="muted small">${(next.items||[]).length} exercises</span></div>
-      <h2 style="margin-top:8px">${esc(next.title||'Session')}</h2>
-      ${next.focus?`<p style="margin:6px 0 0;color:var(--ink-2)">Focus: ${esc(next.focus)}</p>`:''}
-      <div style="margin-top:12px"><span class="btn primary">Start session</span></div>
-    </button>` : '<div class="empty">Nothing planned yet. Your coach will add your next session here.</div>'}
+    <div class="hero"><div class="row between" style="align-items:flex-start"><div><h1 class="greet">${greeting()}, ${esc(firstName(me.name))}</h1><div class="muted">${fmtDate(t)}</div></div>${auth.coach?`<button class="btn ghost sm" data-act="switchSelf">Switch client</button>`:''}</div></div>
+    ${(()=>{ const dt=clientSessions(me.id).find(s=>s.status==='done' && s.date===t); if(next || !dt) return ''; const items=dt.items||[]; const total=items.reduce((n,it)=>n+(it.sets||0),0); const doneN=items.reduce((n,it)=>n+((it.done||[]).filter(x=>x&&x.ok).length),0); return `<section class="today card hero-card"><div class="eyebrow">Done today</div><h2 class="title">${esc(dt.title||'Session')}</h2><p class="focus">${doneN} of ${total} sets logged${dt.rating?`, effort ${dt.rating} of 10`:''}. Nice work.</p><button class="btn wide" data-act="openSession" data-id="${dt.id}">See what you logged</button></section>`; })()}
+    ${next ? (()=>{ const bk=clientBookings(me.id).find(b=>b.date===next.date && b.status==='booked'); return `<section class="today card hero-card"><div class="eyebrow">${next.date===t?'Today':next.date<t?'Waiting for you':fmtDate(next.date)}${bk?` · ${fmtTime12(bk.time)} with ${esc(coachName(bk.coach).split(' ')[0])}`:''}</div>
+      <h2 class="title">${esc(next.title||'Session')}</h2>
+      ${next.focus?`<p class="focus">${esc(next.focus)}</p>`:''}
+      <button class="btn primary wide" data-act="openSession" data-id="${next.id}">Start session</button>
+    </section>`; })() : clientSessions(me.id).some(s=>s.status==='done' && s.date===t) ? '' : `<section class="today card hero-card"><div class="eyebrow">Next session</div><h2 class="title">Nothing planned yet</h2><p class="focus">Your coach is writing your next session. It will appear here${metricsFor(me.id).length?'':', and you can start with today\'s check-in below'}.</p></section>`}
     ${(()=>{ const bal=creditBalance(me.id); const ups=clientBookings(me.id).filter(b=>b.status==='booked' && (b.date>t || (b.date===t && hoursUntil(b.date,b.time)>-1))); const any=Object.values(store.credits||{}).some(x=>x.clientId===me.id) || ups.length || clientCoaches(me).length; if(!any) return '';
-      return `<div class="card stack"><div class="row between"><b style="color:var(--ink)">Your sessions</b><span class="pill ${bal>0?'done':''}"><span class="num">${bal}</span> credit${bal===1?'':'s'}</span></div>
-        ${ups.length?`<div class="stack" style="gap:6px">${ups.map(b=>{ const late=hoursUntil(b.date,b.time)<cancelHours(me); return `<div class="row between bkrow"><span><b class="num">${fmtDate(b.date)} · ${fmtTime12(b.time)}</b><div class="muted small">with ${esc(coachName(b.coach))}</div></span>${state.confirmBk===b.id?`<span class="row" style="gap:6px"><button class="btn sm" data-act="bkKeep">Keep</button><button class="btn sm danger" data-act="bkClientCancel" data-id="${b.id}">${late?'Cancel, lose credit':'Cancel'}</button></span>`:`<button class="btn ghost sm" data-act="bkAsk" data-id="${b.id}">Cancel</button>`}</div>${state.confirmBk===b.id && late?`<div class="small" style="color:var(--danger)">Inside the ${cancelHours(me)} hour window, so this credit would not come back.</div>`:''}`; }).join('')}</div>`:'<div class="muted small">Nothing booked.</div>'}
-        <div class="row between"><span class="muted small">${bal>0?`Free cancellation up to ${cancelHours(me)} hours before.`:'No credits left. Your coach will add your next pack.'}</span><button class="btn sm primary" data-act="bookOpen" ${bal>0?'':'disabled'}>Book a session</button></div></div>`; })()}
-    <div class="card stack checkin ${checkinComplete(m, me)?'complete':''}">
-      <div class="row between"><span class="row" style="gap:8px"><b style="color:var(--ink)">Daily check-in</b>${checkinComplete(m, me)?'<span class="pill done">✓ Logged</span>':''}</span><span class="row" style="gap:6px"><button class="btn ghost sm" data-act="checkDate" data-v="-1" aria-label="Previous day">‹</button><span class="small num">${cd===t?'Today':fmtDate(cd)}</span><button class="btn ghost sm" data-act="checkDate" data-v="1" ${cd>=t?'disabled':''} aria-label="Next day">›</button></span></div>
+      return `<section class="sect"><div class="row between"><h3>Studio bookings</h3><span class="muted num">${bal} session${bal===1?'':'s'} left</span></div>
+        ${ups.length?`<div class="stack" style="gap:6px">${ups.map(b=>{ const late=hoursUntil(b.date,b.time)<cancelHours(me); return `<div class="row between bkrow"><span><b class="num">${fmtDate(b.date)} · ${fmtTime12(b.time)}</b><div class="muted small">with ${esc(coachName(b.coach))}</div></span>${state.confirmBk===b.id?`<span class="row" style="gap:6px"><button class="btn sm" data-act="bkKeep">Keep</button><button class="btn sm danger" data-act="bkClientCancel" data-id="${b.id}">${late?'Cancel and lose this session':'Cancel'}</button></span>`:`<button class="btn ghost sm" data-act="bkAsk" data-id="${b.id}">Cancel</button>`}</div>${state.confirmBk===b.id && late?`<div class="small" style="color:var(--danger)">Inside the ${cancelHours(me)} hour window, so this session would be used up.</div>`:''}`; }).join('')}</div>`:'<div class="muted">Nothing booked yet.</div>'}
+        <div class="row between" style="margin-top:4px"><span class="muted small">${bal>0?`Free cancellation up to ${cancelHours(me)} hours before.`:'Your coach will add your next pack of sessions.'}</span><button class="btn sm" data-act="bookOpen" ${bal>0?'':'disabled'}>Book a session</button></div></section>`; })()}
+    <section class="sect stack checkin ${checkinComplete(m, me)?'complete':''}">
+      <div class="row between"><span class="row" style="gap:8px"><h3>Daily check-in</h3>${checkinComplete(m, me)?'<span class="muted small">Logged</span>':''}</span><span class="row" style="gap:6px"><button class="btn ghost sm" data-act="checkDate" data-v="-1" aria-label="Previous day">‹</button><span class="small num">${cd===t?'Today':fmtDate(cd)}</span><button class="btn ghost sm" data-act="checkDate" data-v="1" ${cd>=t?'disabled':''} aria-label="Next day">›</button></span></div>
       <div class="grid4">
-        ${metricDefs(me).filter(([k])=>k!=='calories'&&k!=='protein').map(([k,l,u,dec])=>`<div class="field"><label>${esc(l)}${u?' · '+esc(u):''}</label><input class="${m[k]!=null&&m[k]!==''?'filled':''}" type="text" inputmode="decimal" data-f="metric" data-k="${k}" data-date="${cd}" value="${m[k]??''}" placeholder="${targetOf(me,k)!=null?'of '+fmtNum(targetOf(me,k),dec):'–'}"></div>`).join('')}
+        ${metricDefs(me).filter(([k])=>k!=='calories'&&k!=='protein').map(([k,l,u,dec])=>`<div class="field"><label>${esc(k==='weight'?'Weight':l)}${u?' ('+esc(u)+')':''}</label><input class="${m[k]!=null&&m[k]!==''?'filled':''}" type="text" inputmode="decimal" data-f="metric" data-k="${k}" data-date="${cd}" value="${m[k]??''}" placeholder="${targetOf(me,k)!=null?'of '+fmtNum(targetOf(me,k),dec):'–'}"></div>`).join('')}
       </div>
-      ${(()=>{ const defs=metricDefs(me); const hasC=defs.some(([k])=>k==='calories'), hasP=defs.some(([k])=>k==='protein'); if(!hasC&&!hasP) return ''; const ms=m.meals||{}; const tc=targetOf(me,'calories'), tp=targetOf(me,'protein'); const sc=mealSum(m,'cal'), sp=mealSum(m,'pro');
-        return `<div class="meals"><div class="mh"><span>Food</span>${hasC?'<span>kcal</span>':''}${hasP?'<span>Protein g</span>':''}</div>
+      ${(()=>{ const defs=metricDefs(me); const hasC=defs.some(([k])=>k==='calories'), hasP=defs.some(([k])=>k==='protein'); if(!hasC&&!hasP) return ''; const ms=m.meals||{}; const tc=targetOf(me,'calories'), tp=targetOf(me,'protein'); const sc=mealSum(m,'cal')??(Object.keys(ms).length?null:m.calories??null), sp=mealSum(m,'pro')??(Object.keys(ms).length?null:m.protein??null);
+        return `<div class="meals"><div class="mh"><span>Food</span>${hasC?'<span>Calories</span>':''}${hasP?'<span>Protein (g)</span>':''}</div>
         ${MEALS.map(([k,l])=>{ const v=ms[k]||{}; return `<div class="mr" data-meal="${k}"><label>${l} <button class="plus" data-act="foodOpen" data-meal="${k}" data-date="${cd}" aria-label="Add food to ${l}">+</button></label>${hasC?`<input class="${v.cal!=null&&v.cal!==''?'filled':''}" type="text" inputmode="numeric" data-f="meal" data-meal="${k}" data-k="cal" data-date="${cd}" value="${v.cal??''}" placeholder="–" aria-label="${l} calories">`:''}${hasP?`<input class="${v.pro!=null&&v.pro!==''?'filled':''}" type="text" inputmode="numeric" data-f="meal" data-meal="${k}" data-k="pro" data-date="${cd}" value="${v.pro??''}" placeholder="–" aria-label="${l} protein">`:''}</div>${(()=>{ const items=mealItems(m,k); return items.length?`<div class="mitems">${items.map((it,i)=>`<span class="mi"><span>${esc(it.n)}${it.q?` <i>${esc(it.q)}</i>`:''}</span><span class="num muted">${Math.round(it.kcal||0)}</span><button class="x" data-act="foodRemove" data-meal="${k}" data-i="${i}" data-date="${cd}" aria-label="Remove">✕</button></span>`).join('')}</div>`:''; })()}`; }).join('')}
         <div class="mr total"><label>Today</label>${hasC?`<span class="num" id="mealTotCal">${sc!=null?fmtNum(sc,0):'–'}${tc?` <i class="muted">of ${fmtNum(tc,0)}</i>`:''}</span>`:''}${hasP?`<span class="num" id="mealTotPro">${sp!=null?fmtNum(sp,0):'–'}${tp?` <i class="muted">of ${fmtNum(tp,0)}</i>`:''}</span>`:''}</div></div>`; })()}
       ${habits.length?`<div class="row" style="gap:8px">${habits.map(h=>`<button class="hab" data-act="habitTick" data-id="${h.id}" data-date="${cd}" aria-pressed="${!!(m.habits&&m.habits[h.id])}">${m.habits&&m.habits[h.id]?'✓ ':''}${esc(h.name)}</button>`).join('')}</div>`:''}
       <div class="field"><label>Notes (optional)</label><textarea rows="2" data-f="metric" data-k="notes" data-date="${cd}" placeholder="Sleep, travel, a big dinner, how you feel">${esc(m.notes||'')}</textarea></div>
       <div class="muted small num">This week: ${wk.logged} day${wk.logged===1?'':'s'} logged${metricDefs(me).map(([k,l,u,dec])=>wk[k]!=null?` · ${fmtNum(wk[k],dec)}${u?' '+esc(u):''}${k==='weight'||k==='calories'?'':' '+esc(l.toLowerCase())}`:'').join('')}</div>
-    </div>
-    ${(()=>{ const cw=state.cweek||weekStart(t); const days=Array.from({length:7},(_,i)=>addDays(cw,i)); const wkS=ss.filter(x=>x.date>=cw && x.date<=days[6]).sort((a,b)=>a.date.localeCompare(b.date)); const st=x=>x.status==='done'?'done':(x.date<t?'missed':'planned');
-      return `<div class="row between"><h3>${cw===weekStart(t)?'This week':'Week of '+fmtShort(cw)}</h3><span class="row" style="gap:4px"><button class="btn ghost sm" data-act="cweek" data-v="-1" aria-label="Previous week">‹</button>${cw!==weekStart(t)?`<button class="btn ghost sm" data-act="cweekToday">Today</button>`:''}<button class="btn ghost sm" data-act="cweek" data-v="1" aria-label="Next week">›</button></span></div>
-      <div class="week">${days.map((d,i)=>{ const ds=ss.filter(x=>x.date===d); return `<div class="day ${d===t?'today':''}" data-date="${d}"><div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span></div>${(()=>{ const bs=clientBookings(me.id).filter(b=>b.date===d && b.status==='booked'); return bs.map(b=>`<div class="chip bkchip"><span>${fmtTime12(b.time)} · ${esc(coachName(b.coach).split(' ')[0])}</span></div>`).join(''); })()}${ds.length?ds.map(x=>`<button class="chip ${st(x)==='done'?'done':''} ${st(x)==='missed'?'missed':''}" data-act="openSession" data-id="${x.id}" ${st(x)!=='done'?'data-drag="1"':''}><span>${st(x)==='done'?'✓ ':''}${esc(x.title||'Session')}</span></button>`).join(''):(clientBookings(me.id).some(b=>b.date===d && b.status==='booked')?'':'<span class="muted small">Rest</span>')}</div>`; }).join('')}</div>
+    </section>
+    ${(()=>{ if(!ss.length && !clientBookings(me.id).length) return ''; const cw=state.cweek||weekStart(t); const days=Array.from({length:7},(_,i)=>addDays(cw,i)); const wkS=ss.filter(x=>x.date>=cw && x.date<=days[6]).sort((a,b)=>a.date.localeCompare(b.date)); const st=x=>x.status==='done'?'done':(x.date<t?'missed':'planned');
+      return `<section class="sect"><div class="row between"><h3>${cw===weekStart(t)?'This week':'Week of '+fmtShort(cw)}</h3><span class="row" style="gap:4px"><button class="btn ghost sm nav" data-act="cweek" data-v="-1" aria-label="Previous week">‹</button>${cw!==weekStart(t)?`<button class="btn ghost sm" data-act="cweekToday">Today</button>`:''}<button class="btn ghost sm nav" data-act="cweek" data-v="1" aria-label="Next week">›</button></span></div>
+      <div class="week">${days.map((d,i)=>{ const ds=ss.filter(x=>x.date===d); return `<div class="day ${d===t?'today':''}" data-date="${d}"><div class="dh"><span><b>${DAYS[i]}</b> ${fmtShort(d)}</span></div>${(()=>{ const bs=clientBookings(me.id).filter(b=>b.date===d && b.status==='booked'); return bs.map(b=>`<div class="chip bkchip"><span>${fmtTime12(b.time)} · ${esc(coachName(b.coach).split(' ')[0])}</span></div>`).join(''); })()}${ds.length?ds.map(x=>`<button class="chip ${st(x)==='done'?'done':''} ${st(x)==='missed'?'missed':''}" data-act="openSession" data-id="${x.id}" ${st(x)!=='done'?'data-drag="1"':''}><span>${st(x)==='done'?'✓ ':''}${esc(x.title||'Session')}</span></button>`).join(''):(clientBookings(me.id).some(b=>b.date===d && b.status==='booked')?'':'<span class="muted small">Rest</span>')}</div>`; }).join('')}</div></section>
       `; })()}
-    ${ms.length>1 ? clientCharts(me).map(k=>{ const def=metricDefs(me).find(x=>x[0]===k); if(!def) return ''; const [key,l,u,dec]=def; return `<h3>${esc(l)} · 8 weeks</h3><div class="card chart">${lineChart(ms.map(x=>({date:x.date,v:x[key]})),{id:'cc_'+key,unit:u,dec,label:l,target:targetOf(me,key)})}</div>`; }).join('') : ''}
-    ${metricsFor(me.id).length ? `<h3>Your weeks</h3>${weeklyTable(me.id, tg, 6)}`:''}
+    ${ms.length>1 ? clientCharts(me).map(k=>{ const def=metricDefs(me).find(x=>x[0]===k); if(!def) return ''; const [key,l,u,dec]=def; return `<section class="sect"><h3>${esc(l)} over 8 weeks</h3><div class="chart">${lineChart(ms.map(x=>({date:x.date,v:x[key]})),{id:'cc_'+key,unit:u,dec,label:l,target:targetOf(me,key)})}</div></section>`; }).join('') : ''}
+    ${metricsFor(me.id).length ? `<section class="sect"><h3>Your weeks</h3>${weeklyTable(me.id, tg, 6)}</section>`:''}
   </div>`;
 }
 function intakeForm(me){
@@ -1324,13 +1409,14 @@ function clientSession(s){
   const items = s.items||[]; const total = items.reduce((n,it)=>n+(it.sets||0),0); const doneN = items.reduce((n,it)=>n+((it.done||[]).filter(x=>x&&x.ok).length),0);
   return `<button class="back" data-act="clientHome">‹ Home</button>
   <div class="stack">
-    <div><div class="row between"><h1>${esc(s.title||'Session')}</h1><span class="pill ${s.status==='done'?'done':'planned'}">${s.status==='done'?'Done':fmtDate(s.date)}</span></div>
+    <div><div class="row between"><h1>${esc(s.title||'Session')}</h1>${s.status==='done'?'<span class="pill done">Done</span>':''}</div>
     ${s.focus?`<p style="margin:6px 0 0;color:var(--ink-2)">Focus: ${esc(s.focus)}</p>`:''}</div>
     ${s.coachComment ? `<div class="card"><label>From your coach</label>${esc(s.coachComment)}</div>` : ''}
-    ${s.status!=='done' ? `<div class="row between"><span class="muted small">Can't make ${fmtDate(s.date)}?</span>${state.moving===s.id?`<span class="row" style="flex-wrap:nowrap"><input type="date" data-f="moveDate" value="${esc(s.date)}" style="width:auto;padding:6px 8px"><button class="btn sm primary" data-act="moveConfirm" data-id="${s.id}">Move</button><button class="btn ghost sm" data-act="moveCancel">Cancel</button></span>`:`<button class="btn ghost sm" data-act="moveStart" data-id="${s.id}">Move to another day</button>`}</div>` : ''}
-    <div class="progress" aria-label="Sets completed"><i id="progBar" style="width:${total?Math.round(doneN/total*100):0}%"></i></div>
-    <div class="muted small num" id="progText">${doneN} of ${total} sets logged</div>
-    ${runs(items).map(r=>{ const inner=r.idxs.map(i=>{ const it=items[i]; const h=exHistory(s.clientId,it,s.id); const bestBefore=h.best?e1rm(h.best.set):0; const v=(exOf(it)||{}).videoUrl; const lbl=itemLabel(items,i); return `<div class="ex">
+    ${s.status!=='done' ? `<div class="row between"><span class="muted small">${fmtDate(s.date)}</span>${state.moving===s.id?`<span class="row" style="flex-wrap:nowrap"><input type="date" data-f="moveDate" value="${esc(s.date)}" style="width:auto;padding:6px 8px"><button class="btn sm primary" data-act="moveConfirm" data-id="${s.id}">Move</button><button class="btn ghost sm" data-act="moveCancel">Cancel</button></span>`:`<button class="btn ghost sm" data-act="moveStart" data-id="${s.id}">Move this session</button>`}</div>` : ''}
+    ${s.status==='done' ? `<div class="card done-sum"><div class="eyebrow">Logged ${s.completedAt?fmtDate(s.completedAt.slice(0,10)):fmtDate(s.date)}</div><div class="row" style="gap:18px;flex-wrap:wrap"><span><b class="num big">${doneN}</b><span class="muted small"> of ${total} sets</span></span>${s.rating?`<span><b class="num big">${s.rating}</b><span class="muted small"> of 10 effort</span></span>`:''}${(()=>{ const pbs=items.filter(it=>!isCardio(it)).filter(it=>{ const h=exHistory(s.clientId,it,s.id); const bb=h.best?e1rm(h.best.set):0; return bb>0 && (it.done||[]).some(d=>d&&d.ok&&e1rm({reps:d.reps,load:d.load,lu:luOf(it),unit:unitOf(it)})>bb*1.01); }).length; return pbs?`<span><b class="num big">${pbs}</b><span class="muted small"> new best${pbs===1?'':'s'}</span></span>`:''; })()}</div><div class="muted small" style="margin-top:8px">This session is closed. Reopen it below if you need to change anything.</div></div>` : `<div class="progress" aria-label="Sets completed"><i id="progBar" style="width:${total?Math.round(doneN/total*100):0}%"></i></div>
+    <div class="muted small num" id="progText">${doneN} of ${total} sets logged</div>`}
+    <div class="${s.status==='done'?'locked':''}">
+    ${runs(items).map(r=>{ const inner=r.idxs.map(i=>{ const it=items[i]; const h=exHistory(s.clientId,it,s.id); const bestBefore=h.best?e1rm(h.best.set):0; const v=(exOf(it)||{}).videoUrl; const lbl=itemLabel(items,i); const bw=!isCardio(it) && !Array.from({length:it.sets||0}).some((_,k)=>+rxOf(it,k).load>0) && !(it.done||[]).some(d=>d&&+d.load>0); return `<div class="ex">
       <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div>${lbl?`<span class="tag">${lbl}</span>`:''}<h4 style="display:inline">${esc(exName(it))}</h4>${[it.note, rpeMeta(it)].filter(Boolean).length?`<div class="meta">${[noteHTML(it.note), esc(rpeMeta(it))].filter(Boolean).join(' · ')}</div>`:''}
 </div><div class="rx num">${rx(it)}</div></div>
 ${restLine(it)}<div class="hist">${h.last?(h.last.cardio?`<span class="hl">Last</span><span class="hs">${esc(h.last.summary)}</span>`:`<span class="hl">Last</span>${h.last.sets.map(x=>`<span class="hs">${fmtSet(x)}${x.note?` <i class="hn">${esc(x.note)}</i>`:''}</span>`).join('')}`):'<span class="hl">First time</span>'}${h.best && !(h.last&&h.last.cardio)?`<span class="hg"><span class="hl">Best</span><span class="hs best">${fmtSet(h.best.set)}</span></span>`:''}${v||s.status!=='done'?`<span class="hlinks">${v?`<a href="${esc(v)}" data-act="video" data-url="${esc(v)}" data-title="${esc(exName(it))}">Watch</a>`:''}${v&&s.status!=='done'?' · ':''}${s.status!=='done'?`<a href="#" data-act="swapPicker" data-i="${i}">Swap</a>`:''}</span>`:''}</div>
@@ -1342,26 +1428,27 @@ ${restLine(it)}<div class="hist">${h.last?(h.last.cardio?`<span class="hl">Last<
         : `<div class="field"><label>Minutes</label><input type="text" inputmode="numeric" data-i="${i}" data-k="0" data-cf="minutes" value="${d.minutes??c.minutes??''}"></div>`}
         <div class="field"><label>RPE</label><select class="rpe" data-i="${i}" data-k="0" data-f="rpe" aria-label="RPE">${RPE_OPTS.map(v=>`<option value="${v}" ${String(d.rpe ?? it.rpe ?? '')===String(v)?'selected':''}>${rpeLabel(v)}</option>`).join('')}</select></div>
         <div class="field"><label>Done</label><button class="tick" data-act="tick" data-i="${i}" data-k="0" aria-pressed="${!!d.ok}" aria-label="Done">✓</button></div>
-      </div>${it.addedByClient && s.status!=='done' ? `<div class="row" style="margin-top:8px;justify-content:flex-end">${state.confirmRm===i?`<button class="btn sm" data-act="rmCancel">Keep</button><button class="btn sm danger" data-act="rmClientItem" data-i="${i}">Remove</button>`:`<button class="btn ghost sm" data-act="rmAsk" data-i="${i}">Remove exercise</button>`}</div>`:''}`; })() : `${+it.warmup?`<div class="warmup muted small">${+it.warmup} warm-up set${+it.warmup>1?'s':''} first, building to your working weight. Log the working sets below.</div>`:''}<div class="sets"><span class="h">Set</span><span class="h">${unitShort(unitOf(it))}</span><span class="h">${s.status!=='done'?`<select class="unit cunit" data-i="${i}" data-f="cLoadUnit" aria-label="Weight unit">${LOAD_UNITS.map(([v,sfx])=>`<option value="${v}" ${luOf(it)===v?'selected':''}>${sfx}</option>`).join('')}</select>`:luSfx(luOf(it))}</span><span class="h">RPE</span><span class="h">Done</span><span class="h"></span>
-        ${Array.from({length:it.sets||0},(_,k)=>{ const d=(it.done||[])[k]||{}; const pb = d.ok && bestBefore>0 && e1rm({reps:d.reps??rxOf(it,k).reps,load:d.load??rxOf(it,k).load,lu:luOf(it)})>bestBefore; const open = state.openNotes[i+'-'+k] || d.note; return `<span class="n num">${k+1}${pb?'<span class="pb">PB</span>':''}</span>
+      </div>${it.addedByClient && s.status!=='done' ? `<div class="row" style="margin-top:8px;justify-content:flex-end">${state.confirmRm===i?`<button class="btn sm" data-act="rmCancel">Keep</button><button class="btn sm danger" data-act="rmClientItem" data-i="${i}">Remove</button>`:`<button class="btn ghost sm" data-act="rmAsk" data-i="${i}">Remove exercise</button>`}</div>`:''}`; })() : `${+it.warmup?`<div class="warmup muted small">${+it.warmup} warm-up set${+it.warmup>1?'s':''} first, building to your working weight. Log the working sets below.</div>`:''}<div class="sets"><span class="h">Set</span><span class="h">${unitShort(unitOf(it))}</span><span class="h">${bw?'Load':s.status!=='done'?`<select class="unit cunit" data-i="${i}" data-f="cLoadUnit" aria-label="Weight unit">${LOAD_UNITS.map(([v,sfx])=>`<option value="${v}" ${luOf(it)===v?'selected':''}>${sfx}</option>`).join('')}</select>`:luSfx(luOf(it))}</span><span class="h">RPE</span><span class="h">Done</span><span class="h"></span>
+        ${(()=>{ let pbK=-1, pbV=bestBefore*1.01; if(bestBefore>0) Array.from({length:it.sets||0}).forEach((_,k)=>{ const d=(it.done||[])[k]||{}; if(!d.ok) return; const v=e1rm({reps:d.reps??rxOf(it,k).reps,load:d.load??rxOf(it,k).load,lu:luOf(it),unit:unitOf(it)}); if(v>pbV){ pbV=v; pbK=k; } }); return Array.from({length:it.sets||0},(_,k)=>{ const d=(it.done||[])[k]||{}; const pb = k===pbK; const open = state.openNotes[i+'-'+k] || d.note; return `<span class="n num">${k+1}${pb?'<span class="pb">PB</span>':''}</span>
           <input type="text" inputmode="numeric" data-i="${i}" data-k="${k}" data-f="reps" value="${d.reps ?? repsDefaultOf(rxOf(it,k)) ?? ''}" placeholder="${esc(rxOf(it,k).reps)}" aria-label="Set ${k+1} reps">
-          <input type="text" inputmode="decimal" data-i="${i}" data-k="${k}" data-f="load" value="${d.load ?? rxOf(it,k).load ?? ''}" placeholder="${luSfx(luOf(it))}" aria-label="Set ${k+1} load">
+          <input type="text" inputmode="decimal" data-i="${i}" data-k="${k}" data-f="load" value="${(d.load ?? rxOf(it,k).load) || ''}" placeholder="${bw?'bw':luSfx(luOf(it))}" aria-label="Set ${k+1} load">
           <select class="rpe" data-i="${i}" data-k="${k}" data-f="rpe" aria-label="Set ${k+1} RPE">${RPE_OPTS.map(v=>`<option value="${v}" ${String(d.rpe ?? rxOf(it,k).rpe ?? '')===String(v)?'selected':''}>${rpeLabel(v)}</option>`).join('')}</select>
           <button class="tick" data-act="tick" data-i="${i}" data-k="${k}" aria-pressed="${!!d.ok}" aria-label="Set ${k+1} done">✓</button>
           <button class="notebtn" data-act="noteToggle" data-i="${i}" data-k="${k}" aria-pressed="${!!open}" aria-label="Note on set ${k+1}">✎</button>
-          ${open?`<div class="noterow"><input data-i="${i}" data-k="${k}" data-f="note" value="${esc(d.note||'')}" placeholder="Note on this set"></div>`:''}`; }).join('')}
+          ${open?`<div class="noterow"><input data-i="${i}" data-k="${k}" data-f="note" value="${esc(d.note||'')}" placeholder="Note on this set"></div>`:''}`; }).join(''); })()}
       </div>
       ${it.addedByClient && s.status!=='done' ? `<div class="row between" style="margin-top:8px"><span class="row"><button class="btn sm" data-act="setCount" data-i="${i}" data-v="1">+ Set</button><button class="btn ghost sm" data-act="setCount" data-i="${i}" data-v="-1" ${it.sets<=1?'disabled':''}>– Set</button></span>${state.confirmRm===i?`<span class="row"><button class="btn sm" data-act="rmCancel">Keep</button><button class="btn sm danger" data-act="rmClientItem" data-i="${i}">Remove</button></span>`:`<button class="btn ghost sm" data-act="rmAsk" data-i="${i}">Remove exercise</button>`}</div>`:''}`}
-    </div>`; }).join(''); return r.idxs.length>1 ? `<div class="ss"><div class="ssh">Superset ${r.letter} · alternate ${r.idxs.map(i=>itemLabel(items,i)).join(' and ')}</div>${inner}</div>` : inner; }).join('')}
-    ${s.status!=='done'?`<div class="row" style="gap:8px"><button class="btn" data-act="clientAddPicker">+ Add an exercise you did today</button><button class="btn ghost" data-act="injOpen" aria-pressed="${!!state.injOpen}">Note an injury or imbalance</button></div>`:''}
+    </div>`; }).join(''); return r.idxs.length>1 ? `<div class="ss"><div class="ssh">Pair ${r.letter}: alternate ${r.idxs.map(i=>itemLabel(items,i)).join(' and ')}</div>${inner}</div>` : inner; }).join('')}
+    </div>
+    ${s.status!=='done'?`<div class="row" style="gap:8px"><button class="btn" data-act="clientAddPicker">Add an exercise</button><button class="btn ghost" data-act="injOpen" aria-pressed="${!!state.injOpen}">Flag a niggle or injury</button></div>`:''}
     ${state.injOpen && s.status!=='done' ? (()=>{ const me=store.clients[s.clientId]; const recent=injuryNotes(me).slice(-3).reverse(); return `<div class="card stack" style="border-color:var(--camel)"><div><b style="color:var(--ink)">Injury or imbalance</b><div class="muted small">Not tied to one exercise. Stays on your profile so your coach can plan around it.</div></div><textarea class="grow" rows="2" data-f="injText" placeholder="e.g. Right hip feels tight at the bottom of squats, worse on the way up">${esc(state.injText||'')}</textarea><div class="row between"><button class="btn ghost sm" data-act="injOpen">Cancel</button><button class="btn sm primary" data-act="addInjury">Save note</button></div>${recent.length?`<div class="stack" style="gap:4px;margin-top:4px"><label>Already on your profile</label>${recent.map(n=>`<div class="small"><span class="muted num">${fmtShort(n.date)}</span> ${noteHTML(n.text)}</div>`).join('')}</div>`:''}</div>`; })() : ''}
     <div class="card stack">
-      <div class="field"><label>How hard was that, 1 to 10?</label><div class="rating">${Array.from({length:10},(_,k)=>`<button data-act="rate" data-v="${k+1}" aria-pressed="${s.rating===k+1}">${k+1}</button>`).join('')}</div></div>
-      <div class="field"><label>How did it feel? (your coach reads this)</label><textarea data-f="clientNote" rows="2" placeholder="Energy, anything that felt off, anything worth knowing">${esc(s.clientNote||'')}</textarea></div>
+      <div class="field"><label>How hard was that?</label><div class="muted small" style="margin:-2px 0 8px">1 is a stroll, 10 is everything you had.</div><div class="rating">${Array.from({length:10},(_,k)=>`<button data-act="rate" data-v="${k+1}" aria-pressed="${s.rating===k+1}">${k+1}</button>`).join('')}</div></div>
+      <div class="field"><label>Anything for your coach?</label><textarea data-f="clientNote" rows="2" placeholder="Energy, anything that felt off, anything worth knowing">${esc(s.clientNote||'')}</textarea></div>
     </div>
     <div class="row between">
       <span></span>
-      ${s.status==='done' ? `<button class="btn" data-act="reopen">Reopen session</button>` : `<button class="btn primary" data-act="finish">Finish session</button>`}
+      ${s.status==='done' ? `<button class="btn" data-act="reopen">Reopen session</button>` : state.confirmFinish ? `<span class="row" style="gap:8px;flex-wrap:nowrap"><span class="small" style="color:var(--ink-2)">Only ${doneN} of ${total} sets logged. Finish anyway?</span><button class="btn sm" data-act="finishCancel">Back</button><button class="btn sm primary" data-act="finish">Finish</button></span>` : `<button class="btn primary wide" data-act="finish">Finish session</button>`}
     </div>
   </div>`;
 }
@@ -1389,7 +1476,7 @@ function photoFood(file){ const f=state.food; if(!f) return; const img=new Image
 async function aiFood(body, kind){ const f=state.food; if(!f) return; if(kind==='text' && !body.text){ toast('Describe what you had first'); return; } f.busy= kind==='photo' ? 'Reading the label…' : 'Estimating…'; f.error=''; f.ai=null; renderFoodSheet(); try{ const d=await fnCall('food-ai', body); const items=(d&&d.items||[]).map(x=>({id:'ai_'+uid('a'), name:x.name||'Food', brand:x.brand||'', serving:x.serving||'portion', servingG:null, kcal:+x.kcal||0, pro:+x.protein||0, per:'serving', source:'ai', uses:0})); f.busy=''; f.ai=items; f.aiKind=kind; if(!items.length) f.error='Could not read anything useful. Try a clearer photo of the nutrition table.'; renderFoodSheet(); }catch(e){ f.busy=''; f.error = (!store.sb||/no fn/.test(String(e.message||e))) ? 'Photo and description need the food-ai function set up in Supabase.' : 'Could not reach the food reader. Try again in a moment.'; renderFoodSheet(); } }
 function renderFoodSheet(){ const sheet=document.querySelector('.picker[data-act="foodClose"]'); if(!sheet){ render(); return; } const q=$('#foodQ'); const pos=q?[q.selectionStart,q.selectionEnd]:null; const wrap=document.createElement('div'); wrap.innerHTML=foodSheet(); sheet.replaceWith(wrap.firstElementChild); const q2=$('#foodQ'); if(q && q2 && document.activeElement!==q2 && !state.food.pick){ q2.focus(); try{ q2.setSelectionRange(pos[0],pos[1]); }catch(e){} } }
 function addFoodToMeal(){ const f=state.food; const p=f.pick; if(!p) return; const per100=p.per==='100g'; const grams = f.grams!=null ? +f.grams : (p.servingG||100); const qty = f.qty!=null ? +f.qty : 1; const v = per100 ? foodKcal(p, grams) : {kcal:(p.kcal||0)*qty, pro:(p.pro||0)*qty};
-  const cid=state.clientSelf; const m=mdoc(cid, f.date); m.meals=m.meals||{}; const mm=m.meals[f.meal]=Object.assign({},m.meals[f.meal]||{}); mm.items=(mm.items||[]).concat([{n:p.name+(p.brand?' ('+p.brand+')':''), q: per100?grams+'g':(qty!==1?qty+' × ':'')+(p.serving||'serving'), kcal:Math.round(v.kcal||0), pro:Math.round((v.pro||0)*10)/10}]); mm.cal=Math.round((+mm.cal||0)+(v.kcal||0)); mm.pro=Math.round((+mm.pro||0)+(v.pro||0)); recomputeMeals(m); store.put('metrics', m);
+  const cid=state.clientSelf; const m=mdoc(cid, f.date); m.meals=m.meals||{}; const mm=m.meals[f.meal]=Object.assign({},m.meals[f.meal]||{}); mm.items=(mm.items||[]).concat([{n:p.name+(p.brand?' ('+p.brand+')':''), q: per100?grams+'g':(qty!==1?qty+' × ':'')+(p.serving||'serving'), kcal:Math.round(v.kcal||0), pro:Math.round((v.pro||0)*10)/10}]); mm.cal=Math.round((+mm.cal||0)+(v.kcal||0)); mm.pro=r1((+mm.pro||0)+(v.pro||0)); recomputeMeals(m); store.put('metrics', m);
   const saved = p.id && store.foods[p.id] ? store.foods[p.id] : Object.values(store.foods||{}).find(x=>x.clientId===cid && x.name===p.name && (x.brand||'')===(p.brand||'')); const row = saved ? Object.assign({},saved,{uses:(saved.uses||0)+1, lastUsed:today()}) : Object.assign({},p,{id:uid('f'), clientId:cid, uses:1, lastUsed:today()}); delete row.grams; store.put('foods', row);
   state.food=null; toast(`Added to ${(MEALS.find(([k])=>k===f.meal)||[])[1]}`); render(); }
 /* ---------------- actions ---------------- */
@@ -1428,13 +1515,13 @@ document.addEventListener('click', e => {
     case 'foodPick': { const f=state.food; const list = el.dataset.src==='mine' ? foodsFor(store.clients[state.clientSelf].id).filter(x=>!(f.q||'').trim() || (x.name+' '+(x.brand||'')).toLowerCase().includes((f.q||'').trim().toLowerCase())).slice(0,(f.q||'').trim()?8:12) : el.dataset.src==='ai' ? f.ai : f.results; const x=list[+el.dataset.i]; if(!x) return; stopScan(); f.pick=Object.assign({},x); f.grams=null; f.qty=null; render(); break; }
     case 'foodServing': state.food.grams=state.food.pick.servingG; render(); break;
     case 'foodAdd': addFoodToMeal(); break;
-    case 'foodRemove': { const cid=state.clientSelf, date=el.dataset.date, meal=el.dataset.meal, i=+el.dataset.i; const m=mdoc(cid,date); const mm=(m.meals||{})[meal]; if(!mm||!mm.items) return; const it=mm.items.splice(i,1)[0]; if(it){ if(it.kcal!=null) mm.cal=Math.max(0,Math.round((+mm.cal||0)-it.kcal)); if(it.pro!=null) mm.pro=Math.max(0,Math.round((+mm.pro||0)-it.pro)); } if(!mm.items.length){ delete mm.items; if(!mm.cal) delete mm.cal; if(!mm.pro) delete mm.pro; if(!Object.keys(mm).length) delete m.meals[meal]; } recomputeMeals(m); if(!Object.keys(m.meals).length){ m.calories=null; m.protein=null; } store.put('metrics', m); break; }
-    case 'foodScan': startScan(); break;
+    case 'foodRemove': { const cid=state.clientSelf, date=el.dataset.date, meal=el.dataset.meal, i=+el.dataset.i; const m=mdoc(cid,date); const mm=(m.meals||{})[meal]; if(!mm||!mm.items) return; const it=mm.items.splice(i,1)[0]; if(it){ if(it.kcal!=null) mm.cal=Math.max(0,Math.round((+mm.cal||0)-it.kcal)); if(it.pro!=null) mm.pro=Math.max(0,r1((+mm.pro||0)-it.pro)); } if(!mm.items.length){ delete mm.items; delete mm.cal; delete mm.pro; if(!Object.keys(mm).length) delete m.meals[meal]; } recomputeMeals(m); if(!Object.keys(m.meals).length){ m.calories=null; m.protein=null; } store.put('metrics', m); break; }
+    case 'foodScan': state.food.describe=false; state.food.custom=null; startScan(); break;
     case 'foodScanStop': stopScan(); state.food.scan=false; render(); break;
     case 'foodBarcodeGo': { const code=(state.food.barcode||'').replace(/\D/g,''); if(code.length<8){ toast('Type the full barcode'); return; } lookupBarcode(code); break; }
-    case 'foodDescribe': state.food.describe=!state.food.describe; render(); setTimeout(()=>{ const t=document.querySelector('textarea[data-f="foodDesc"]'); if(t) t.focus(); },30); break;
+    case 'foodDescribe': state.food.describe=!state.food.describe; if(state.food.describe){ state.food.custom=null; stopScan(); state.food.scan=false; } render(); setTimeout(()=>{ const t=document.querySelector('textarea[data-f="foodDesc"]'); if(t) t.focus(); },30); break;
     case 'foodDescGo': aiFood({text:(state.food.desc||'').trim()}, 'text'); break;
-    case 'foodCustom': state.food.custom=state.food.custom||{}; render(); break;
+    case 'foodCustom': state.food.custom=state.food.custom||{}; state.food.describe=false; stopScan(); state.food.scan=false; render(); break;
     case 'foodCustomSave': { const c=state.food.custom||{}; if(!(c.name||'').trim() || c.kcal===''||c.kcal==null){ toast('Name and calories at least'); return; } const x={id:uid('f'), clientId:state.clientSelf, name:c.name.trim(), brand:'', serving:(c.serving||'serving').trim(), servingG:null, kcal:+c.kcal||0, pro:+c.pro||0, per:'serving', barcode:'', source:'custom', uses:0, lastUsed:today()}; state.food.pick=x; state.food.custom=null; render(); break; }
     case 'libCat': state.lib=state.lib||{}; state.lib.cat=el.dataset.v; render(); break;
     case 'libClear': state.lib={cat:(state.lib||{}).cat||''}; render(); break;
@@ -1552,7 +1639,9 @@ document.addEventListener('click', e => {
     case 'tick': { const s=store.sessions[state.sessionId]; const it=s.items[+el.dataset.i]; const k=+el.dataset.k; it.done=it.done||[]; const d=it.done[k]||{reps:it.reps,load:it.load}; d.ok=!d.ok; if(d.ok){ if(isCardio(it)){ const c=it.cardio||{}; if(!d.mode) d.mode=cmode(c.mode); if((d.mode==='steady'||d.mode==='time') && d.minutes==null && c.minutes) d.minutes=c.minutes; if(d.mode==='distance' && !d.distance && c.distance) d.distance=c.distance; if(d.mode==='interval'){ if(d.workSec==null) d.workSec=c.workSec; if(d.restSec==null) d.restSec=c.restSec; if(d.rounds==null) d.rounds=c.rounds; } } else { const r0=rxOf(it,k); if(d.reps==null){ const r=repsDefaultOf(r0); if(r!=null) d.reps=r; } if(d.load==null && r0.load!=null) d.load=r0.load; if(d.rpe==null && r0.rpe) d.rpe=r0.rpe; } if(d.rpe==null && it.rpe) d.rpe=it.rpe; } it.done[k]=d; store.put('sessions',s); break; }
     case 'noteToggle': { const key=el.dataset.i+'-'+el.dataset.k; state.openNotes[key]=!state.openNotes[key]; render(); if(state.openNotes[key]){ const n=document.querySelector(`input[data-f="note"][data-i="${el.dataset.i}"][data-k="${el.dataset.k}"]`); if(n) n.focus(); } break; }
     case 'rate': { const s=store.sessions[state.sessionId]; s.rating = s.rating===+el.dataset.v ? null : +el.dataset.v; store.put('sessions',s); break; }
-    case 'finish': { const s=store.sessions[state.sessionId]; s.status='done'; s.completedAt=new Date().toISOString(); store.put('sessions',s); toast('Session logged.'); go('today',{sessionId:null}); break; }
+    case 'finish': { const s=store.sessions[state.sessionId]; const items=s.items||[]; const total=items.reduce((n,it)=>n+(it.sets||0),0); const doneN=items.reduce((n,it)=>n+((it.done||[]).filter(x=>x&&x.ok).length),0); if(total && doneN<total/2 && !state.confirmFinish){ state.confirmFinish=true; render(); break; } state.confirmFinish=false; s.status='done'; s.completedAt=new Date().toISOString(); store.put('sessions',s); toast(`Session logged. ${doneN} of ${total} sets.`); go('today',{sessionId:null}); break; }
+    case 'finishCancel': state.confirmFinish=false; render(); break;
+    case 'reload': e.preventDefault(); location.reload(); break;
     case 'reopen': { const s=store.sessions[state.sessionId]; s.status='planned'; store.put('sessions',s); break; }
   }
 });
@@ -1626,7 +1715,7 @@ document.addEventListener('touchend', e => { clearHold(); if(!drag) return; if(d
 document.addEventListener('touchcancel', e => { clearHold(); endDrag(e); });
 document.addEventListener('pointermove', e => { if(!drag || e.pointerType==='touch') return; dragMove(e.clientX, e.clientY, e); });
 function endDrag(e){ if(!drag) return; const d=drag; drag=null; clearInterval(d.timer); d.chip.classList.remove('dragging'); d.chip.classList.remove('armed'); if(d.held && !d.active){ suppressClick=Date.now(); render(); return; } d.chip.style.transform=''; document.querySelectorAll('.over').forEach(x=>x.classList.remove('over')); if(!d.active) return; suppressClick=Date.now(); if(d.ex){ const ex=store.exercises[d.id]; if(d.over && ex){ const tc=d.over.dataset.cat, ts=d.over.dataset.sub||null; if(tc!=='Unsorted' && !(tc===d.fromCat && ts===d.fromSub)){ ex.cats=(ex.cats||[]).filter(c=>!(c.cat===d.fromCat && (c.sub||null)===d.fromSub)); if(!ex.cats.some(c=>c.cat===tc && (c.sub||null)===ts)) ex.cats.push({cat:tc, sub:ts}); store.put('exercises', ex); toast(`${ex.name} → ${tc}${ts?' / '+ts:''}`); return; } } render(); return; } const s=store.sessions[d.id]; if(d.over && s && s.date!==d.over.dataset.date){ if(state.mode==='client'){ s.movedFrom=s.movedFrom||s.date; s.movedByClient=true; } s.date=d.over.dataset.date; store.put('sessions',s); toast('Moved to '+fmtDate(s.date)); } else render(); }
-document.addEventListener('keydown', e => { if(e.key!=='Enter') return; const id=e.target.id; if(id==='loginEmail' || id==='loginPw'){ e.preventDefault(); if(state.loginMode==='link') store.sendLink($('#loginEmail').value); else store.signInPw($('#loginEmail').value, ($('#loginPw')||{}).value); } if(id==='loginCode'){ e.preventDefault(); store.verifyCode(e.target.value); } if(id==='pw1'||id==='pw2'){ e.preventDefault(); const b=document.querySelector('[data-act="pwSave"]'); if(b) b.click(); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ const p=document.querySelector('.picker'); if(p){ const act=p.dataset.act; if(act){ const closers={bookClose:()=>state.book=null, foodClose:()=>{stopScan(); state.food=null;}, accountClose:()=>state.account=null, pwClose:()=>state.pw=null, closePicker:()=>state.picker=null, closeModal:()=>state.chartModal=null, closeVideo:()=>state.video=null, closeExEdit:()=>state.exEdit=null}; if(closers[act]){ closers[act](); render(); } } } return; } if(e.key!=='Enter') return; const id=e.target.id; if(id==='loginEmail' || id==='loginPw'){ e.preventDefault(); if(state.loginMode==='link') store.sendLink($('#loginEmail').value); else store.signInPw($('#loginEmail').value, ($('#loginPw')||{}).value); } if(id==='loginCode'){ e.preventDefault(); store.verifyCode(e.target.value); } if(id==='pw1'||id==='pw2'){ e.preventDefault(); const b=document.querySelector('[data-act="pwSave"]'); if(b) b.click(); } });
 let lastPointer=0; document.addEventListener('pointerdown', ()=>{ lastPointer=Date.now(); }, true);
 document.addEventListener('focusin', e => { const el=e.target; if(el.tagName==='INPUT' && el.getAttribute('inputmode') && el.value!=='' && Date.now()-lastPointer<600){ const sel=()=>{ try{ el.select(); }catch(x){} }; sel(); setTimeout(sel,0); } });
 document.addEventListener('pointerup', e => { if(e.pointerType==='touch') return; endDrag(e); }); document.addEventListener('pointercancel', e => { if(e.pointerType==='touch') return; endDrag(e); });

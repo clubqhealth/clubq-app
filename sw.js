@@ -1,15 +1,37 @@
 /* ClubQ service worker: push notifications and an offline shell. */
-const CACHE = 'clubq-v2';
+const CACHE = 'clubq-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(()=>{})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
-/* network first for the app itself so updates arrive straight away; cache is the fallback when offline */
+/* stale-while-revalidate for the app itself: the cached shell opens at once, the network copy refreshes the cache,
+   and if the app file changed the open pages are told so they can offer a refresh */
+async function swr(req) {
+  const cache = await caches.open(CACHE);
+  const key = req.mode === 'navigate' ? './index.html' : req;
+  const cached = await cache.match(key);
+  const fresh = fetch(req).then(async r => {
+    if (r && r.ok) {
+      const copy = r.clone();
+      const old = cached ? await cached.clone().text() : null;
+      const txt = await copy.text();
+      await cache.put(key, new Response(txt, { headers: r.headers }));
+      if (old !== null && old !== txt && (req.mode === 'navigate' || /index\.html$/.test(req.url))) {
+        const list = await self.clients.matchAll({ type: 'window' });
+        list.forEach(c => c.postMessage({ type: 'clubq-updated' }));
+      }
+    }
+    return r;
+  }).catch(() => null);
+  if (cached) return cached;
+  const r = await fresh;
+  return r || (req.mode === 'navigate' ? cache.match('./index.html') : Response.error());
+}
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{}); return r; }).catch(() => caches.match(e.request).then(m => m || (e.request.mode === 'navigate' ? caches.match('./index.html') : undefined))));
+  e.respondWith(swr(e.request));
 });
 
 self.addEventListener('push', e => {
